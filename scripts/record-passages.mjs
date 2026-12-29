@@ -1,7 +1,11 @@
-// Makes every discovered story pack with Sarvam Bulbul v4 Flash; every run makes paid calls.
-// Key is read from SARVAM_API_KEY and never printed.
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+// Makes story packs with Sarvam Bulbul v4 Flash; every run makes paid calls.
+// --source reads original, uncut {story:{parts:[...]}} texts. Each response is logged before the next call.
+import { appendFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 import { VOICES } from '../public/voices.mjs';
 
 const RATE = 24000;
@@ -99,9 +103,9 @@ export function wavFile(data) {
   return Buffer.concat([head, data]);
 }
 
-export async function record(name, scene, key, fetchImpl = fetch) {
+export async function record(name, scene, key, fetchImpl = fetch, options = {}) {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new Error(`Unknown story: ${name}`);
-  const meta = JSON.parse(await readFile(new URL(`../public/stories/${name}/meta.json`, import.meta.url), 'utf8'));
+  const meta = options.meta ?? JSON.parse(await readFile(new URL(`../public/stories/${name}/meta.json`, import.meta.url), 'utf8'));
   const language = meta.language ?? 'mixed';
   const sound = [];
   let length = 0;
@@ -114,24 +118,34 @@ export async function record(name, scene, key, fetchImpl = fetch) {
   for (const part of scene.parts) {
     const start = seconds();
     for (const [i, { language: spoken, text }] of stretches(part.text, language).entries()) {
+      const speaker = meta.voice ?? VOICES[spoken];
+      const startedAt = new Date().toISOString();
       const response = await fetchImpl('https://api.sarvam.ai/text-to-speech', {
         method: 'POST',
         headers: { 'api-subscription-key': key, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text,
           language_code: spoken,
-          speaker: meta.voice ?? VOICES[spoken],
+          speaker,
           pace: meta.pace ?? 0.92,
           model: 'bulbul:v4-flash',
           speech_sample_rate: RATE,
           output_audio_codec: 'wav',
         }),
       });
+      const answer = await response.json().catch(() => null);
+      const returned = typeof answer?.audios?.[0] === 'string' ? Buffer.from(answer.audios[0], 'base64') : null;
+      await options.onProof?.({
+        kind: 'speak', story: name, passage_id: part.id, started_at: startedAt, finished_at: new Date().toISOString(),
+        request_id: answer?.request_id ?? answer?.id ?? response.headers.get('x-request-id') ?? 'not returned',
+        model: answer?.model ?? 'bulbul:v4-flash', language: spoken, speaker, http_status: response.status,
+        characters: [...text].length, estimated_price_paise: Number(([...text].length * 0.2).toFixed(2)),
+        text_sha256: sha256(text), audio_sha256: returned ? sha256(returned) : 'not returned',
+      });
       if (!response.ok) throw new Error(`Sarvam answered ${response.status} for ${part.id}`);
-      const answer = await response.json();
-      if (!Array.isArray(answer.audios) || typeof answer.audios[0] !== 'string') throw new Error(`No audio returned for ${part.id}`);
+      if (!returned) throw new Error(`No audio returned for ${part.id}`);
       if (i) add(silence(0.18));
-      add(samples(Buffer.from(answer.audios[0], 'base64')));
+      add(samples(returned));
     }
     parts.push({ ...part, start, end: seconds() });
     add(silence(PAUSE));
@@ -140,13 +154,26 @@ export async function record(name, scene, key, fetchImpl = fetch) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const value = (flag) => args.includes(flag) ? args[args.indexOf(flag) + 1] : undefined;
+  const storiesRoot = path.resolve(value('--stories-root') || 'public/stories');
+  const sourceFile = value('--source');
+  const source = sourceFile ? JSON.parse(await readFile(path.resolve(sourceFile), 'utf8')) : null;
+  const proofPath = path.resolve(value('--proof') || `proof/check-${new Date().toISOString().slice(0, 10)}-record.jsonl`);
+  await mkdir(path.dirname(proofPath), { recursive: true });
   const key = process.env.SARVAM_API_KEY?.trim();
   if (!key) throw new Error('Set SARVAM_API_KEY first.');
-  for (const folder of (await readdir(new URL('../public/stories/', import.meta.url), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()) {
-    const base = new URL(`../public/stories/${folder}/`, import.meta.url);
-    const made = await record(folder, JSON.parse(await readFile(new URL('text.json', base), 'utf8')), key);
-    await writeFile(new URL('recording.wav', base), made.wav);
-    await writeFile(new URL('text.json', base), JSON.stringify(made.scene, null, 1) + '\n');
-    console.log(`${folder}: ${made.scene.parts.length} passages, ${Math.round(made.scene.seconds)} seconds`);
+  const folders = (await readdir(storiesRoot, { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
+  for (const folder of folders) {
+    const base = path.join(storiesRoot, folder);
+    const meta = JSON.parse(await readFile(path.join(base, 'meta.json'), 'utf8'));
+    const input = source ? { version: `ae.${folder}.v1`, parts: source[folder]?.parts } : JSON.parse(await readFile(path.join(base, 'text.json'), 'utf8'));
+    if (!Array.isArray(input.parts)) throw new Error(`No source passages for ${folder}`);
+    input.recordingId = sha256(input.parts.map((part) => part.text).join('\n'));
+    const onProof = async (line) => appendFile(proofPath, JSON.stringify(line) + '\n');
+    const made = await record(folder, input, key, fetch, { meta, onProof });
+    await writeFile(path.join(base, 'recording.wav'), made.wav);
+    await writeFile(path.join(base, 'text.json'), JSON.stringify(made.scene, null, 1) + '\n');
+    console.log(`${folder}: ${made.scene.parts.length} passages, ${Math.round(made.scene.seconds)} seconds; proof ${proofPath}`);
   }
 }
