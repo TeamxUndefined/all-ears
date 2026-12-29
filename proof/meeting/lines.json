@@ -1,0 +1,62 @@
+[
+ {
+  "who": "Riya",
+  "text": "Morning, everyone. Arjun, you’re on mute.",
+  "start": 0,
+  "end": 3.32
+ },
+ {
+  "who": "Arjun",
+  "text": "Sorry, sorry! Can you hear me now? Good. So, sales are up a little, and the lift is broken again.",
+  "start": 3.74,
+  "end": 9.941
+ },
+ {
+  "who": "Riya",
+  "text": "Thanks. Kabir, please send the new price list to the client by Thursday evening.",
+  "start": 10.361,
+  "end": 15.092
+ },
+ {
+  "who": "Dev",
+  "text": "Quick one from my side. The office party. Do we want biryani, or pizza again?",
+  "start": 15.512,
+  "end": 22.284
+ },
+ {
+  "who": "Arjun",
+  "text": "Biryani. Always biryani. Last time the pizza came cold, and one of them was just bread.",
+  "start": 22.704,
+  "end": 29.037
+ },
+ {
+  "who": "Riya",
+  "text": "Biryani it is. Kabir, call the printer today, because the banner still says happy new year twenty twenty-six.",
+  "start": 29.457,
+  "end": 36.049
+ },
+ {
+  "who": "Dev",
+  "text": "Ha! That was me. Also, somebody left a lunch box in the fridge. Since October.",
+  "start": 36.469,
+  "end": 42.893
+ },
+ {
+  "who": "Riya",
+  "text": "Oh no. And Kabir, one last thing. Book the big room for Monday, ten o’clock.",
+  "start": 43.313,
+  "end": 49.747
+ },
+ {
+  "who": "Arjun",
+  "text": "Are we done? My tea is getting cold.",
+  "start": 50.167,
+  "end": 52.081
+ },
+ {
+  "who": "Riya",
+  "text": "Done. Thank you, everybody.",
+  "start": 52.501,
+  "end": 54.133
+ }
+]

@@ -1,0 +1,32 @@
+// The film's sound: pack voices stretched by exactly the app's speed, a real upright piano (VSCO 2 CE, CC0) between the stories, real paper (Kenney, CC0).
+import fs from 'node:fs';
+const H=import.meta.dirname+'/',T=JSON.parse(fs.readFileSync(H+'timeline.json')),R=48000,N=Math.round(T.frames/60*R),A=H+'../',L=new Float32Array(N),Q=new Float32Array(N),WL=new Float32Array(N),WR=new Float32Array(N);
+const pcm=f=>{const b=fs.readFileSync(f);let p=12;while(b.toString('latin1',p,p+4)!=='data')p+=8+b.readUInt32LE(p+4);const n=b.readUInt32LE(p+4);p+=8;return new Int16Array(b.buffer.slice(b.byteOffset+p,b.byteOffset+p+Math.min(n,b.length-p)&~1))};
+// voices: waveform-similarity stretching, pitch stays
+for(const c of T.clips){const x=Float32Array.from(pcm(c.id==='own'?A+'proof/meeting/monday-call.wav':A+`public/stories/${c.id}/recording.wav`),v=>v/32768),r=24000,off=0,n=Math.round(c.map.length/60*r),y=new Float32Array(n+2000),W=720,H=360,win=Float32Array.from({length:W},(_,i)=>.5-.5*Math.cos(2*Math.PI*(i+.5)/W));let prev=null;
+ for(let o=-H;o<n;o+=H){const f=Math.min(c.map.length-1,Math.max(0,(o+H)/r*60)),i=Math.floor(f),m=c.map[i],q=c.map[Math.min(c.map.length-1,i+1)];let want=Math.round((m[0]+(q[0]-m[0])*(f-i)+off)*r)-H,pos=want;
+  if(prev!==null){const cont=prev+H;if(Math.abs(cont-want)<=3)pos=cont;else{let best=-2;for(let d=-200;d<=200;d+=2){let s=0,e=1e-9,g=1e-9;for(let k=0;k<W;k+=4){const u=x[cont+k]||0,v=x[want+d+k]||0;s+=u*v;e+=u*u;g+=v*v}const z=s/Math.sqrt(e*g);if(z>best){best=z;pos=want+d}}}}
+  for(let k=0;k<W;k++)if(o+k>=0&&o+k<y.length)y[o+k]+=(x[pos+k]||0)*win[k];prev=pos}
+ let e=0,cn=0;for(let i=0;i<n;i++)if(Math.abs(y[i])>.012){e+=y[i]*y[i];cn++}const g=.105/Math.sqrt(e/cn),s0=Math.round(c.at/60*R);
+ for(let i=0;i<n*2;i++){const u=i>>1,a=y[u-1]||0,b=y[u]||0,d=y[u+1]||0,h=y[u+2]||0,v=i&1?(-a+9*b+9*d-h)/16:b,f=Math.min(1,i/600,(n*2-i)/2400)*g;L[s0+i]+=v*f;Q[s0+i]+=v*f}}
+// piano
+const keys=[];for(const f of fs.readdirSync(H+'sounds/piano').sort()){const b=fs.readFileSync(H+'sounds/piano/'+f);let p=12;while(b.toString('latin1',p,p+4)!=='data')p+=8+b.readUInt32LE(p+4);const n=b.readUInt32LE(p+4);p+=8;const d=new Float32Array(b.buffer.slice(b.byteOffset+p,b.byteOffset+p+Math.min(n,b.length-p)&~7));let mx=0;for(let i=0;i<96000;i++)mx=Math.max(mx,Math.abs(d[i]||0));let on=0;while(Math.abs(d[on])<mx*.05)on++;keys.push({m:21+2*+f.slice(0,3),d,on:Math.max(0,(on>>1)-150),mx})}
+const note=(t,m,v,len=3.2,pan=0)=>{const k=keys.reduce((a,b)=>Math.abs(b.m-m)<Math.abs(a.m-m)?b:a),step=2**((m-k.m)/12),n=Math.round((len+.9)*R),o=Math.round(t*R);let a=0,b=0;const lp=.10+.22*v;for(let i=0;i<n&&o+i<N;i++){if(o+i<0)continue;const p=k.on+i*step,j=Math.floor(p),u=p-j,gl=(k.d[j*2]||0)*(1-u)+(k.d[j*2+2]||0)*u,gr=(k.d[j*2+1]||0)*(1-u)+(k.d[j*2+3]||0)*u;a+=(gl-a)*lp;b+=(gr-b)*lp;const e=Math.min(1,i/140)*(i<len*R?1:Math.max(0,1-(i-len*R)/(.9*R))**2)*v/k.mx*.2;WL[o+i]+=a*e*(1-pan*.35);WR[o+i]+=b*e*(1+pan*.35)}};
+// D major, slow: bass, middle, melody. [seconds, key, strength, length]
+const cue=(t,ev,cut)=>{for(const[d,m,v,l=2.8]of ev)note(t+d,m,v,Math.min(l,Math.max(.3,cut-(t+d)-.55)),(m-62)/24)};
+const at=id=>T.clips.find(c=>c.id===id),S=id=>at(id).at/60,E=id=>at(id).end/60;
+const K=id=>T.cards.find(c=>c.id===id).from,until=id=>S(id)-.15;
+cue(.35,[[0,50,.46,4],[.6,57,.32],[1.2,62,.38],[1.8,66,.48],[3.2,69,.54,3.4],[3.8,57,.28],[4.4,55,.42,3.6],[5,62,.32],[5.6,67,.42],[6.2,66,.46,3],[7.3,64,.42,2.6],[7.9,57,.34,2.4],[8.5,62,.36,1.6]],until('khichdi'));
+cue(K('tortoise')-.1,[[0,55,.42,3.4],[.5,62,.32],[1,66,.42],[1.5,71,.48,3],[2.9,69,.44,3],[3.4,57,.36,2.8],[4,64,.34],[4.6,66,.4,2]],until('kachbo'));
+cue(K('bench')-.1,[[0,52,.42,3.4],[.5,59,.32],[1,64,.4],[1.5,67,.46,3],[2.9,66,.44,3],[3.4,57,.36,2.8],[4,61,.34],[4.6,64,.4,2]],until('ball'));
+cue(K('tale')-.1,[[0,50,.42,3.4],[.5,57,.32],[1,62,.4],[1.5,66,.46,3],[2.6,69,.5,2]],until('kasav'));
+cue(K('call')-.1,[[0,55,.42,3.6],[.6,62,.32],[1.2,67,.4],[1.8,71,.46,3],[3.2,69,.46,3],[3.8,57,.34,3.4],[4.4,64,.32],[5,69,.4,3],[6.4,66,.44,3.2],[7,50,.36,3.6],[7.6,57,.3],[8.2,62,.36],[8.8,64,.38,2.6],[9.6,57,.28,1.8]],until('own'));
+const h=K('how')-.1;cue(h,[[0,50,.46,4],[.6,57,.34],[1.2,62,.38],[1.8,66,.48],[3.2,69,.56,3.2],[3.8,57,.28],[4.4,55,.42,3.6],[5,62,.32],[5.6,67,.44],[6.2,71,.5],[7.1,69,.52,3],[7.7,57,.36,3],[8.3,64,.34],[8.9,66,.44],[10,38,.36,6],[10.02,50,.42,6],[10.05,57,.32,6],[10.12,62,.44,6],[10.2,66,.38,6]],T.frames/60+1);
+// room: eight feedback delays, soft top
+{const D=[1433,1601,1867,2053,2251,2399,2797,3089].map(n=>({b:new Float32Array(n),i:0,l:0}));for(let i=0;i<N;i++){const x=(WL[i]+WR[i])*.5;let s=0;const o=D.map(d=>{const v=d.b[d.i];d.l+=(v-d.l)*.32;s+=d.l;return d.l});let a=0,b=0;D.forEach((d,k)=>{d.b[d.i]=x*.35+(o[k]-s*.25)*.86;d.i=(d.i+1)%d.b.length;if(k&1)a+=o[k];else b+=o[k]});WL[i]+=a*.30;WR[i]+=b*.30}}
+let pm=0;for(let i=0;i<N;i++)pm=Math.max(pm,Math.abs(WL[i]),Math.abs(WR[i]));for(let i=0;i<N;i++){const f=Math.min(1,(N-i)/(R*2.2));L[i]+=WL[i]/pm*.27*f;Q[i]+=WR[i]/pm*.27*f}
+// paper: a cover opening or closing, a page turning; quiet
+const snd=Object.fromEntries(['bookFlip1','bookFlip2','bookFlip3','bookOpen','bookClose'].map(k=>[k,pcm(A+`film/sounds/${k}.wav`)]));const put=(k,t,g)=>{const s=snd[k];let p=0;for(const v of s)p=Math.max(p,Math.abs(v));const o=Math.round(t*R);let lp=0;for(let i=0;i<s.length;i++)if(o+i>=0&&o+i<N){lp+=(s[i]/p-lp)*.5;L[o+i]+=lp*g;Q[o+i]+=lp*g*.92}};
+let fl=0;for(const c of T.clips){if(!['kasav','aamai','kochchhop'].includes(c.id))put('bookOpen',c.at/60-.9,.06);for(const f of c.turns)put('bookFlip'+(fl++%3+1),f/60-.1,.035);}
+const out=Buffer.alloc(44+N*4);out.write('RIFF',0);out.writeUInt32LE(36+N*4,4);out.write('WAVEfmt ',8);out.writeUInt32LE(16,16);out.writeUInt16LE(1,20);out.writeUInt16LE(2,22);out.writeUInt32LE(R,24);out.writeUInt32LE(R*4,28);out.writeUInt16LE(4,32);out.writeUInt16LE(16,34);out.write('data',36);out.writeUInt32LE(N*4,40);let cl=0;for(let i=0;i<N;i++)for(const[k,v]of[[0,L[i]],[2,Q[i]]]){if(Math.abs(v)>1)cl++;out.writeInt16LE(Math.round(Math.max(-1,Math.min(1,v))*32700),44+i*4+k)}fs.writeFileSync('sound.wav',out);
+const rms=(a,b)=>{let s=0;for(let i=a*R|0;i<b*R;i++)s+=L[i]*L[i];return(10*Math.log10(s/((b-a)*R))).toFixed(1)};console.log('clipped',cl,'opening',rms(1,6),'hindi',rms(10,30),'between',rms(K('tortoise'),S('kachbo')-1),'english',rms(S('ball')+2,E('ball')-2),'call',rms(S('own')+2,E('own')-2),'end',rms(K('how')+1,T.frames/60-4));

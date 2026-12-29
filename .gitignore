@@ -8,3 +8,11 @@
 .env*
 .dev.vars*
 .DS_Store
+
+/film/sounds/piano/
+/film/sounds/*.wav
+/film/work/
+/film/sound.wav
+/film/all-ears.mp4
+/proof/meeting/*.wav
+/proof/meeting/my-answer.json

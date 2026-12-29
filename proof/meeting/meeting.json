@@ -1,0 +1,1635 @@
+{
+ "wish": "What are my tasks from this call? I am Kabir.",
+ "passages": [
+  {
+   "id": "P001",
+   "text": "Morning everyone. Arjun, you are on mute.",
+   "start": 0.024,
+   "end": 3.23
+  },
+  {
+   "id": "P002",
+   "text": "Sorry, sorry. Can you hear me now?",
+   "start": 3.763,
+   "end": 5.471
+  },
+  {
+   "id": "P003",
+   "text": "Good. So, sales are up a little and the lift is broken again.",
+   "start": 5.735,
+   "end": 9.872
+  },
+  {
+   "id": "P004",
+   "text": "Thanks. Kabir, please send the new price list to the client by Thursday evening.",
+   "start": 10.377,
+   "end": 15.034
+  },
+  {
+   "id": "P005",
+   "text": "Quick one from my side.",
+   "start": 15.529,
+   "end": 16.766
+  },
+  {
+   "id": "P006",
+   "text": "The office party.",
+   "start": 17.063,
+   "end": 18.591
+  },
+  {
+   "id": "P007",
+   "text": "Do we want biryani?",
+   "start": 18.863,
+   "end": 20.653
+  },
+  {
+   "id": "P008",
+   "text": "Or pizza again?",
+   "start": 20.916,
+   "end": 22.201
+  },
+  {
+   "id": "P009",
+   "text": "Biryani. Always biryani.",
+   "start": 22.725,
+   "end": 24.657
+  },
+  {
+   "id": "P010",
+   "text": "Last time the pizza came cold and one of them was just bread.",
+   "start": 24.937,
+   "end": 28.958000000000002
+  },
+  {
+   "id": "P011",
+   "text": "Biryani it is?",
+   "start": 29.465000000000003,
+   "end": 30.574
+  },
+  {
+   "id": "P012",
+   "text": "Kabir, call the printer today because the banner still says Happy New Year 2026.",
+   "start": 30.757,
+   "end": 35.975
+  },
+  {
+   "id": "P013",
+   "text": "Ha! That was me.",
+   "start": 36.495000000000005,
+   "end": 38.375
+  },
+  {
+   "id": "P014",
+   "text": "Also, somebody left a lunch box in the fridge.",
+   "start": 38.687,
+   "end": 41.505
+  },
+  {
+   "id": "P015",
+   "text": "Since October. Oh no.",
+   "start": 41.806000000000004,
+   "end": 43.889
+  },
+  {
+   "id": "P016",
+   "text": "And Kabir, one last thing.",
+   "start": 44.888000000000005,
+   "end": 46.969
+  },
+  {
+   "id": "P017",
+   "text": "Book the big room for Monday, ten o'clock.",
+   "start": 47.243,
+   "end": 49.67400000000001
+  },
+  {
+   "id": "P018",
+   "text": "Are we done?",
+   "start": 50.208,
+   "end": 50.728
+  },
+  {
+   "id": "P019",
+   "text": "My tea is getting cold.",
+   "start": 50.999,
+   "end": 52.025000000000006
+  },
+  {
+   "id": "P020",
+   "text": "Done. Thank you everybody.",
+   "start": 52.503,
+   "end": 54.050000000000004
+  }
+ ],
+ "words": [
+  {
+   "text": "Morning",
+   "start": 0.024,
+   "end": 0.548
+  },
+  {
+   "text": "everyone.",
+   "start": 0.788,
+   "end": 1.309
+  },
+  {
+   "text": "Arjun,",
+   "start": 1.524,
+   "end": 1.928
+  },
+  {
+   "text": "you",
+   "start": 2.122,
+   "end": 2.354
+  },
+  {
+   "text": "are",
+   "start": 2.354,
+   "end": 2.543
+  },
+  {
+   "text": "on",
+   "start": 2.543,
+   "end": 2.724
+  },
+  {
+   "text": "mute.",
+   "start": 2.724,
+   "end": 3.23
+  },
+  {
+   "text": "Sorry,",
+   "start": 3.763,
+   "end": 4.054
+  },
+  {
+   "text": "sorry.",
+   "start": 4.054,
+   "end": 4.348
+  },
+  {
+   "text": "Can",
+   "start": 4.63,
+   "end": 4.783
+  },
+  {
+   "text": "you",
+   "start": 4.783,
+   "end": 4.908
+  },
+  {
+   "text": "hear",
+   "start": 4.908,
+   "end": 5.096
+  },
+  {
+   "text": "me",
+   "start": 5.097,
+   "end": 5.234
+  },
+  {
+   "text": "now?",
+   "start": 5.235,
+   "end": 5.471
+  },
+  {
+   "text": "Good.",
+   "start": 5.735,
+   "end": 6.046
+  },
+  {
+   "text": "So,",
+   "start": 6.242,
+   "end": 6.526
+  },
+  {
+   "text": "sales",
+   "start": 6.853,
+   "end": 7.262
+  },
+  {
+   "text": "are",
+   "start": 7.262,
+   "end": 7.391
+  },
+  {
+   "text": "up",
+   "start": 7.391,
+   "end": 7.591
+  },
+  {
+   "text": "a",
+   "start": 7.592,
+   "end": 7.644
+  },
+  {
+   "text": "little",
+   "start": 7.644,
+   "end": 8.097
+  },
+  {
+   "text": "and",
+   "start": 8.345,
+   "end": 8.503
+  },
+  {
+   "text": "the",
+   "start": 8.504,
+   "end": 8.596
+  },
+  {
+   "text": "lift",
+   "start": 8.601,
+   "end": 8.95
+  },
+  {
+   "text": "is",
+   "start": 8.95,
+   "end": 9.086
+  },
+  {
+   "text": "broken",
+   "start": 9.086,
+   "end": 9.473
+  },
+  {
+   "text": "again.",
+   "start": 9.473,
+   "end": 9.872
+  },
+  {
+   "text": "Thanks.",
+   "start": 10.377,
+   "end": 10.903
+  },
+  {
+   "text": "Kabir,",
+   "start": 11.126,
+   "end": 11.568
+  },
+  {
+   "text": "please",
+   "start": 11.81,
+   "end": 12.098
+  },
+  {
+   "text": "send",
+   "start": 12.098,
+   "end": 12.393
+  },
+  {
+   "text": "the",
+   "start": 12.393,
+   "end": 12.486
+  },
+  {
+   "text": "new",
+   "start": 12.5,
+   "end": 12.742
+  },
+  {
+   "text": "price",
+   "start": 12.742,
+   "end": 13.145
+  },
+  {
+   "text": "list",
+   "start": 13.148,
+   "end": 13.37
+  },
+  {
+   "text": "to",
+   "start": 13.371,
+   "end": 13.455
+  },
+  {
+   "text": "the",
+   "start": 13.455,
+   "end": 13.562
+  },
+  {
+   "text": "client",
+   "start": 13.562,
+   "end": 13.915
+  },
+  {
+   "text": "by",
+   "start": 13.915,
+   "end": 14.085
+  },
+  {
+   "text": "Thursday",
+   "start": 14.085,
+   "end": 14.567
+  },
+  {
+   "text": "evening.",
+   "start": 14.614,
+   "end": 15.034
+  },
+  {
+   "text": "Quick",
+   "start": 15.529,
+   "end": 15.835
+  },
+  {
+   "text": "one",
+   "start": 15.835,
+   "end": 16.048
+  },
+  {
+   "text": "from",
+   "start": 16.049,
+   "end": 16.25
+  },
+  {
+   "text": "my",
+   "start": 16.25,
+   "end": 16.404
+  },
+  {
+   "text": "side.",
+   "start": 16.404,
+   "end": 16.766
+  },
+  {
+   "text": "The",
+   "start": 17.063,
+   "end": 17.466
+  },
+  {
+   "text": "office",
+   "start": 17.758,
+   "end": 18.138
+  },
+  {
+   "text": "party.",
+   "start": 18.142,
+   "end": 18.591
+  },
+  {
+   "text": "Do",
+   "start": 18.863,
+   "end": 19.13
+  },
+  {
+   "text": "we",
+   "start": 19.13,
+   "end": 19.305
+  },
+  {
+   "text": "want",
+   "start": 19.305,
+   "end": 19.703
+  },
+  {
+   "text": "biryani?",
+   "start": 19.865,
+   "end": 20.653
+  },
+  {
+   "text": "Or",
+   "start": 20.916,
+   "end": 21.095000000000002
+  },
+  {
+   "text": "pizza",
+   "start": 21.095000000000002,
+   "end": 21.679000000000002
+  },
+  {
+   "text": "again?",
+   "start": 21.767000000000003,
+   "end": 22.201
+  },
+  {
+   "text": "Biryani.",
+   "start": 22.725,
+   "end": 23.156000000000002
+  },
+  {
+   "text": "Always",
+   "start": 23.418000000000003,
+   "end": 24.127000000000002
+  },
+  {
+   "text": "biryani.",
+   "start": 24.132,
+   "end": 24.657
+  },
+  {
+   "text": "Last",
+   "start": 24.937,
+   "end": 25.262
+  },
+  {
+   "text": "time",
+   "start": 25.262,
+   "end": 25.514000000000003
+  },
+  {
+   "text": "the",
+   "start": 25.514000000000003,
+   "end": 25.594
+  },
+  {
+   "text": "pizza",
+   "start": 25.61,
+   "end": 25.987000000000002
+  },
+  {
+   "text": "came",
+   "start": 25.987000000000002,
+   "end": 26.258000000000003
+  },
+  {
+   "text": "cold",
+   "start": 26.258000000000003,
+   "end": 26.778000000000002
+  },
+  {
+   "text": "and",
+   "start": 27.055,
+   "end": 27.254
+  },
+  {
+   "text": "one",
+   "start": 27.255000000000003,
+   "end": 27.443
+  },
+  {
+   "text": "of",
+   "start": 27.450000000000003,
+   "end": 27.627000000000002
+  },
+  {
+   "text": "them",
+   "start": 27.632,
+   "end": 27.924
+  },
+  {
+   "text": "was",
+   "start": 27.925,
+   "end": 28.194000000000003
+  },
+  {
+   "text": "just",
+   "start": 28.196,
+   "end": 28.455000000000002
+  },
+  {
+   "text": "bread.",
+   "start": 28.472,
+   "end": 28.958000000000002
+  },
+  {
+   "text": "Biryani",
+   "start": 29.465000000000003,
+   "end": 30.021
+  },
+  {
+   "text": "it",
+   "start": 30.021,
+   "end": 30.158
+  },
+  {
+   "text": "is?",
+   "start": 30.158,
+   "end": 30.574
+  },
+  {
+   "text": "Kabir,",
+   "start": 30.757,
+   "end": 31.135
+  },
+  {
+   "text": "call",
+   "start": 31.136000000000003,
+   "end": 31.496000000000002
+  },
+  {
+   "text": "the",
+   "start": 31.567,
+   "end": 31.574
+  },
+  {
+   "text": "printer",
+   "start": 31.574,
+   "end": 31.948
+  },
+  {
+   "text": "today",
+   "start": 31.952,
+   "end": 32.343
+  },
+  {
+   "text": "because",
+   "start": 32.593,
+   "end": 33.04
+  },
+  {
+   "text": "the",
+   "start": 33.041000000000004,
+   "end": 33.115
+  },
+  {
+   "text": "banner",
+   "start": 33.13,
+   "end": 33.458
+  },
+  {
+   "text": "still",
+   "start": 33.459,
+   "end": 33.726
+  },
+  {
+   "text": "says",
+   "start": 33.727000000000004,
+   "end": 34.086
+  },
+  {
+   "text": "Happy",
+   "start": 34.093,
+   "end": 34.495000000000005
+  },
+  {
+   "text": "New",
+   "start": 34.495000000000005,
+   "end": 34.697
+  },
+  {
+   "text": "Year",
+   "start": 34.697,
+   "end": 34.874
+  },
+  {
+   "text": "2026.",
+   "start": 34.874,
+   "end": 35.975
+  },
+  {
+   "text": "Ha!",
+   "start": 36.495000000000005,
+   "end": 36.742000000000004
+  },
+  {
+   "text": "That",
+   "start": 37.413,
+   "end": 37.707
+  },
+  {
+   "text": "was",
+   "start": 37.707,
+   "end": 37.945
+  },
+  {
+   "text": "me.",
+   "start": 37.946,
+   "end": 38.375
+  },
+  {
+   "text": "Also,",
+   "start": 38.687,
+   "end": 39.147000000000006
+  },
+  {
+   "text": "somebody",
+   "start": 39.147999999999996,
+   "end": 39.686
+  },
+  {
+   "text": "left",
+   "start": 39.687,
+   "end": 39.973
+  },
+  {
+   "text": "a",
+   "start": 40.044,
+   "end": 40.05200000000001
+  },
+  {
+   "text": "lunch",
+   "start": 40.05200000000001,
+   "end": 40.386
+  },
+  {
+   "text": "box",
+   "start": 40.387,
+   "end": 40.726
+  },
+  {
+   "text": "in",
+   "start": 40.726,
+   "end": 40.833
+  },
+  {
+   "text": "the",
+   "start": 40.833,
+   "end": 40.926
+  },
+  {
+   "text": "fridge.",
+   "start": 40.926,
+   "end": 41.505
+  },
+  {
+   "text": "Since",
+   "start": 41.806000000000004,
+   "end": 42.114000000000004
+  },
+  {
+   "text": "October.",
+   "start": 42.114000000000004,
+   "end": 42.812000000000005
+  },
+  {
+   "text": "Oh",
+   "start": 43.335,
+   "end": 43.544000000000004
+  },
+  {
+   "text": "no.",
+   "start": 43.544000000000004,
+   "end": 43.889
+  },
+  {
+   "text": "And",
+   "start": 44.888000000000005,
+   "end": 45.148
+  },
+  {
+   "text": "Kabir,",
+   "start": 45.148,
+   "end": 45.675000000000004
+  },
+  {
+   "text": "one",
+   "start": 46.064,
+   "end": 46.329
+  },
+  {
+   "text": "last",
+   "start": 46.329,
+   "end": 46.651
+  },
+  {
+   "text": "thing.",
+   "start": 46.653000000000006,
+   "end": 46.969
+  },
+  {
+   "text": "Book",
+   "start": 47.243,
+   "end": 47.509
+  },
+  {
+   "text": "the",
+   "start": 47.509,
+   "end": 47.618
+  },
+  {
+   "text": "big",
+   "start": 47.621,
+   "end": 47.929
+  },
+  {
+   "text": "room",
+   "start": 47.93000000000001,
+   "end": 48.143
+  },
+  {
+   "text": "for",
+   "start": 48.143,
+   "end": 48.277
+  },
+  {
+   "text": "Monday,",
+   "start": 48.282000000000004,
+   "end": 48.751000000000005
+  },
+  {
+   "text": "ten",
+   "start": 48.953,
+   "end": 49.145
+  },
+  {
+   "text": "o'clock.",
+   "start": 49.145,
+   "end": 49.67400000000001
+  },
+  {
+   "text": "Are",
+   "start": 50.208,
+   "end": 50.336
+  },
+  {
+   "text": "we",
+   "start": 50.336,
+   "end": 50.456
+  },
+  {
+   "text": "done?",
+   "start": 50.456,
+   "end": 50.728
+  },
+  {
+   "text": "My",
+   "start": 50.999,
+   "end": 51.135000000000005
+  },
+  {
+   "text": "tea",
+   "start": 51.135000000000005,
+   "end": 51.307
+  },
+  {
+   "text": "is",
+   "start": 51.307,
+   "end": 51.388000000000005
+  },
+  {
+   "text": "getting",
+   "start": 51.389,
+   "end": 51.664
+  },
+  {
+   "text": "cold.",
+   "start": 51.664,
+   "end": 52.025000000000006
+  },
+  {
+   "text": "Done.",
+   "start": 52.503,
+   "end": 52.928000000000004
+  },
+  {
+   "text": "Thank",
+   "start": 53.155,
+   "end": 53.441
+  },
+  {
+   "text": "you",
+   "start": 53.441,
+   "end": 53.514
+  },
+  {
+   "text": "everybody.",
+   "start": 53.514,
+   "end": 54.050000000000004
+  }
+ ],
+ "plan": {
+  "status": "ready",
+  "parts": [
+   {
+    "id": "P001",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P002",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P003",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P004",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "P005",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P006",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P007",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P008",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P009",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P010",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P011",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P012",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "P013",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P014",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P015",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P016",
+    "basis": "doubt",
+    "decision": "unsure"
+   },
+   {
+    "id": "P017",
+    "basis": "doubt",
+    "decision": "unsure"
+   },
+   {
+    "id": "P018",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P019",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "P020",
+    "basis": "rest",
+    "decision": "rest"
+   }
+  ]
+ },
+ "transcribe": [
+  {
+   "path": "./api/transcribe",
+   "bytes": 667244,
+   "answer": {
+    "status": "ready",
+    "transcript": "Or pizza again? Biryani. Always biryani. Last time the pizza came cold and one of them was just bread. Biryani it is? Kabir, call the printer today because the banner still says Happy New Year 2026. Ha! That was me. Also, somebody left a lunch box in the fridge.",
+    "words": [
+     {
+      "text": "Or",
+      "start": 0.066,
+      "end": 0.245
+     },
+     {
+      "text": "pizza",
+      "start": 0.245,
+      "end": 0.829
+     },
+     {
+      "text": "again?",
+      "start": 0.917,
+      "end": 1.351
+     },
+     {
+      "text": "Biryani.",
+      "start": 1.875,
+      "end": 2.306
+     },
+     {
+      "text": "Always",
+      "start": 2.568,
+      "end": 3.277
+     },
+     {
+      "text": "biryani.",
+      "start": 3.282,
+      "end": 3.807
+     },
+     {
+      "text": "Last",
+      "start": 4.087,
+      "end": 4.412
+     },
+     {
+      "text": "time",
+      "start": 4.412,
+      "end": 4.664
+     },
+     {
+      "text": "the",
+      "start": 4.664,
+      "end": 4.744
+     },
+     {
+      "text": "pizza",
+      "start": 4.76,
+      "end": 5.137
+     },
+     {
+      "text": "came",
+      "start": 5.137,
+      "end": 5.408
+     },
+     {
+      "text": "cold",
+      "start": 5.408,
+      "end": 5.928
+     },
+     {
+      "text": "and",
+      "start": 6.205,
+      "end": 6.404
+     },
+     {
+      "text": "one",
+      "start": 6.405,
+      "end": 6.593
+     },
+     {
+      "text": "of",
+      "start": 6.6,
+      "end": 6.777
+     },
+     {
+      "text": "them",
+      "start": 6.782,
+      "end": 7.074
+     },
+     {
+      "text": "was",
+      "start": 7.075,
+      "end": 7.344
+     },
+     {
+      "text": "just",
+      "start": 7.346,
+      "end": 7.605
+     },
+     {
+      "text": "bread.",
+      "start": 7.622,
+      "end": 8.108
+     },
+     {
+      "text": "Biryani",
+      "start": 8.615,
+      "end": 9.171
+     },
+     {
+      "text": "it",
+      "start": 9.171,
+      "end": 9.308
+     },
+     {
+      "text": "is?",
+      "start": 9.308,
+      "end": 9.724
+     },
+     {
+      "text": "Kabir,",
+      "start": 9.907,
+      "end": 10.285
+     },
+     {
+      "text": "call",
+      "start": 10.286,
+      "end": 10.646
+     },
+     {
+      "text": "the",
+      "start": 10.717,
+      "end": 10.724
+     },
+     {
+      "text": "printer",
+      "start": 10.724,
+      "end": 11.098
+     },
+     {
+      "text": "today",
+      "start": 11.102,
+      "end": 11.493
+     },
+     {
+      "text": "because",
+      "start": 11.743,
+      "end": 12.19
+     },
+     {
+      "text": "the",
+      "start": 12.191,
+      "end": 12.265
+     },
+     {
+      "text": "banner",
+      "start": 12.28,
+      "end": 12.608
+     },
+     {
+      "text": "still",
+      "start": 12.609,
+      "end": 12.876
+     },
+     {
+      "text": "says",
+      "start": 12.877,
+      "end": 13.236
+     },
+     {
+      "text": "Happy",
+      "start": 13.243,
+      "end": 13.645
+     },
+     {
+      "text": "New",
+      "start": 13.645,
+      "end": 13.847
+     },
+     {
+      "text": "Year",
+      "start": 13.847,
+      "end": 14.024
+     },
+     {
+      "text": "2026.",
+      "start": 14.024,
+      "end": 15.125
+     },
+     {
+      "text": "Ha!",
+      "start": 15.645,
+      "end": 15.892
+     },
+     {
+      "text": "That",
+      "start": 16.563,
+      "end": 16.857
+     },
+     {
+      "text": "was",
+      "start": 16.857,
+      "end": 17.095
+     },
+     {
+      "text": "me.",
+      "start": 17.096,
+      "end": 17.525
+     },
+     {
+      "text": "Also,",
+      "start": 17.837,
+      "end": 18.297
+     },
+     {
+      "text": "somebody",
+      "start": 18.298,
+      "end": 18.836
+     },
+     {
+      "text": "left",
+      "start": 18.837,
+      "end": 19.123
+     },
+     {
+      "text": "a",
+      "start": 19.194,
+      "end": 19.202
+     },
+     {
+      "text": "lunch",
+      "start": 19.202,
+      "end": 19.536
+     },
+     {
+      "text": "box",
+      "start": 19.537,
+      "end": 19.876
+     },
+     {
+      "text": "in",
+      "start": 19.876,
+      "end": 19.983
+     },
+     {
+      "text": "the",
+      "start": 19.983,
+      "end": 20.076
+     },
+     {
+      "text": "fridge.",
+      "start": 20.076,
+      "end": 20.655
+     }
+    ],
+    "language": "en-IN",
+    "seconds": 20.85
+   }
+  },
+  {
+   "path": "./api/transcribe",
+   "bytes": 667244,
+   "answer": {
+    "status": "ready",
+    "transcript": "Morning everyone. Arjun, you are on mute. Sorry, sorry. Can you hear me now? Good. So, sales are up a little and the lift is broken again. Thanks. Kabir, please send the new price list to the client by Thursday evening. Quick one from my side. The office party. Do we want biryani?",
+    "words": [
+     {
+      "text": "Morning",
+      "start": 0.024,
+      "end": 0.548
+     },
+     {
+      "text": "everyone.",
+      "start": 0.788,
+      "end": 1.309
+     },
+     {
+      "text": "Arjun,",
+      "start": 1.524,
+      "end": 1.928
+     },
+     {
+      "text": "you",
+      "start": 2.122,
+      "end": 2.354
+     },
+     {
+      "text": "are",
+      "start": 2.354,
+      "end": 2.543
+     },
+     {
+      "text": "on",
+      "start": 2.543,
+      "end": 2.724
+     },
+     {
+      "text": "mute.",
+      "start": 2.724,
+      "end": 3.23
+     },
+     {
+      "text": "Sorry,",
+      "start": 3.763,
+      "end": 4.054
+     },
+     {
+      "text": "sorry.",
+      "start": 4.054,
+      "end": 4.348
+     },
+     {
+      "text": "Can",
+      "start": 4.63,
+      "end": 4.783
+     },
+     {
+      "text": "you",
+      "start": 4.783,
+      "end": 4.908
+     },
+     {
+      "text": "hear",
+      "start": 4.908,
+      "end": 5.096
+     },
+     {
+      "text": "me",
+      "start": 5.097,
+      "end": 5.234
+     },
+     {
+      "text": "now?",
+      "start": 5.235,
+      "end": 5.471
+     },
+     {
+      "text": "Good.",
+      "start": 5.735,
+      "end": 6.046
+     },
+     {
+      "text": "So,",
+      "start": 6.242,
+      "end": 6.526
+     },
+     {
+      "text": "sales",
+      "start": 6.853,
+      "end": 7.262
+     },
+     {
+      "text": "are",
+      "start": 7.262,
+      "end": 7.391
+     },
+     {
+      "text": "up",
+      "start": 7.391,
+      "end": 7.591
+     },
+     {
+      "text": "a",
+      "start": 7.592,
+      "end": 7.644
+     },
+     {
+      "text": "little",
+      "start": 7.644,
+      "end": 8.097
+     },
+     {
+      "text": "and",
+      "start": 8.345,
+      "end": 8.503
+     },
+     {
+      "text": "the",
+      "start": 8.504,
+      "end": 8.596
+     },
+     {
+      "text": "lift",
+      "start": 8.601,
+      "end": 8.95
+     },
+     {
+      "text": "is",
+      "start": 8.95,
+      "end": 9.086
+     },
+     {
+      "text": "broken",
+      "start": 9.086,
+      "end": 9.473
+     },
+     {
+      "text": "again.",
+      "start": 9.473,
+      "end": 9.872
+     },
+     {
+      "text": "Thanks.",
+      "start": 10.377,
+      "end": 10.903
+     },
+     {
+      "text": "Kabir,",
+      "start": 11.126,
+      "end": 11.568
+     },
+     {
+      "text": "please",
+      "start": 11.81,
+      "end": 12.098
+     },
+     {
+      "text": "send",
+      "start": 12.098,
+      "end": 12.393
+     },
+     {
+      "text": "the",
+      "start": 12.393,
+      "end": 12.486
+     },
+     {
+      "text": "new",
+      "start": 12.5,
+      "end": 12.742
+     },
+     {
+      "text": "price",
+      "start": 12.742,
+      "end": 13.145
+     },
+     {
+      "text": "list",
+      "start": 13.148,
+      "end": 13.37
+     },
+     {
+      "text": "to",
+      "start": 13.371,
+      "end": 13.455
+     },
+     {
+      "text": "the",
+      "start": 13.455,
+      "end": 13.562
+     },
+     {
+      "text": "client",
+      "start": 13.562,
+      "end": 13.915
+     },
+     {
+      "text": "by",
+      "start": 13.915,
+      "end": 14.085
+     },
+     {
+      "text": "Thursday",
+      "start": 14.085,
+      "end": 14.567
+     },
+     {
+      "text": "evening.",
+      "start": 14.614,
+      "end": 15.034
+     },
+     {
+      "text": "Quick",
+      "start": 15.529,
+      "end": 15.835
+     },
+     {
+      "text": "one",
+      "start": 15.835,
+      "end": 16.048
+     },
+     {
+      "text": "from",
+      "start": 16.049,
+      "end": 16.25
+     },
+     {
+      "text": "my",
+      "start": 16.25,
+      "end": 16.404
+     },
+     {
+      "text": "side.",
+      "start": 16.404,
+      "end": 16.766
+     },
+     {
+      "text": "The",
+      "start": 17.063,
+      "end": 17.466
+     },
+     {
+      "text": "office",
+      "start": 17.758,
+      "end": 18.138
+     },
+     {
+      "text": "party.",
+      "start": 18.142,
+      "end": 18.591
+     },
+     {
+      "text": "Do",
+      "start": 18.863,
+      "end": 19.13
+     },
+     {
+      "text": "we",
+      "start": 19.13,
+      "end": 19.305
+     },
+     {
+      "text": "want",
+      "start": 19.305,
+      "end": 19.703
+     },
+     {
+      "text": "biryani?",
+      "start": 19.865,
+      "end": 20.653
+     }
+    ],
+    "language": "en-IN",
+    "seconds": 20.85
+   }
+  },
+  {
+   "path": "./api/transcribe",
+   "bytes": 397888,
+   "answer": {
+    "status": "ready",
+    "transcript": "Since October. Oh no. And Kabir, one last thing. Book the big room for Monday, ten o'clock. Are we done? My tea is getting cold. Done. Thank you everybody.",
+    "words": [
+     {
+      "text": "Since",
+      "start": 0.106,
+      "end": 0.414
+     },
+     {
+      "text": "October.",
+      "start": 0.414,
+      "end": 1.112
+     },
+     {
+      "text": "Oh",
+      "start": 1.635,
+      "end": 1.844
+     },
+     {
+      "text": "no.",
+      "start": 1.844,
+      "end": 2.189
+     },
+     {
+      "text": "And",
+      "start": 3.188,
+      "end": 3.448
+     },
+     {
+      "text": "Kabir,",
+      "start": 3.448,
+      "end": 3.975
+     },
+     {
+      "text": "one",
+      "start": 4.364,
+      "end": 4.629
+     },
+     {
+      "text": "last",
+      "start": 4.629,
+      "end": 4.951
+     },
+     {
+      "text": "thing.",
+      "start": 4.953,
+      "end": 5.269
+     },
+     {
+      "text": "Book",
+      "start": 5.543,
+      "end": 5.809
+     },
+     {
+      "text": "the",
+      "start": 5.809,
+      "end": 5.918
+     },
+     {
+      "text": "big",
+      "start": 5.921,
+      "end": 6.229
+     },
+     {
+      "text": "room",
+      "start": 6.23,
+      "end": 6.443
+     },
+     {
+      "text": "for",
+      "start": 6.443,
+      "end": 6.577
+     },
+     {
+      "text": "Monday,",
+      "start": 6.582,
+      "end": 7.051
+     },
+     {
+      "text": "ten",
+      "start": 7.253,
+      "end": 7.445
+     },
+     {
+      "text": "o'clock.",
+      "start": 7.445,
+      "end": 7.974
+     },
+     {
+      "text": "Are",
+      "start": 8.508,
+      "end": 8.636
+     },
+     {
+      "text": "we",
+      "start": 8.636,
+      "end": 8.756
+     },
+     {
+      "text": "done?",
+      "start": 8.756,
+      "end": 9.028
+     },
+     {
+      "text": "My",
+      "start": 9.299,
+      "end": 9.435
+     },
+     {
+      "text": "tea",
+      "start": 9.435,
+      "end": 9.607
+     },
+     {
+      "text": "is",
+      "start": 9.607,
+      "end": 9.688
+     },
+     {
+      "text": "getting",
+      "start": 9.689,
+      "end": 9.964
+     },
+     {
+      "text": "cold.",
+      "start": 9.964,
+      "end": 10.325
+     },
+     {
+      "text": "Done.",
+      "start": 10.803,
+      "end": 11.228
+     },
+     {
+      "text": "Thank",
+      "start": 11.455,
+      "end": 11.741
+     },
+     {
+      "text": "you",
+      "start": 11.741,
+      "end": 11.814
+     },
+     {
+      "text": "everybody.",
+      "start": 11.814,
+      "end": 12.35
+     }
+    ],
+    "language": "en-IN",
+    "seconds": 12.432625
+   }
+  }
+ ],
+ "judge": [
+  {
+   "path": "./api/judge",
+   "answer": {
+    "status": "ready",
+    "readings": [
+     {
+      "P001": "rest",
+      "P002": "rest",
+      "P003": "rest",
+      "P004": "keep",
+      "P005": "rest",
+      "P006": "rest",
+      "P007": "rest",
+      "P008": "rest",
+      "P009": "rest",
+      "P010": "rest",
+      "P011": "rest",
+      "P012": "keep",
+      "P013": "rest",
+      "P014": "rest",
+      "P015": "rest",
+      "P016": "rest",
+      "P017": "rest",
+      "P018": "rest",
+      "P019": "rest",
+      "P020": "rest"
+     },
+     {
+      "P001": "rest",
+      "P002": "rest",
+      "P003": "rest",
+      "P004": "keep",
+      "P005": "rest",
+      "P006": "rest",
+      "P007": "rest",
+      "P008": "rest",
+      "P009": "rest",
+      "P010": "rest",
+      "P011": "rest",
+      "P012": "keep",
+      "P013": "rest",
+      "P014": "rest",
+      "P015": "rest",
+      "P016": "keep",
+      "P017": "keep",
+      "P018": "rest",
+      "P019": "rest",
+      "P020": "rest"
+     }
+    ],
+    "presence": 0.9578553438186646
+   }
+  }
+ ]
+}

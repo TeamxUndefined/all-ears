@@ -74,6 +74,8 @@ SARVAM_API_KEY=your-key node scripts/check-with-sarvam.mjs --max-rupees 8
 
 The checked-in [live proof](proof/check-2026-12-29.jsonl) covers all 59 passages and 12 wishes with Sarvam request IDs. It reports recognition and plan differences rather than claiming an exact match.
 
+The office call at the end of the film has its own evidence in [proof/meeting](proof/meeting/README.md), and [film/](film/README.md) holds the scripts that make the whole film from this app.
+
 ## Limits
 
 - One input can contain at most 20,000 letters, 10 pages, a 4 MB PDF, or 20 minutes of audio.

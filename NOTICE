@@ -18,3 +18,6 @@ SIL Open Font License 1.1:
 - Noto Sans Gujarati (public/fonts/NOTO-LICENSE.txt)
 - Noto Sans Tamil (public/fonts/NOTO-LICENSE.txt)
 - Noto Sans Bengali (public/fonts/NOTO-LICENSE.txt)
+
+The film in film/ uses paper sounds by Kenney (CC0) and, when you fetch it with
+film/sounds/get.sh, the piano of VSCO 2 Community Edition (CC0).
