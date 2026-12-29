@@ -97,6 +97,6 @@ export async function storyIndex({ root = STORY_ROOT, media = true, probe, write
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = process.env.STORY_ROOT ? new URL(process.env.STORY_ROOT) : STORY_ROOT;
-  const result = await storyIndex({ root, write: process.argv.includes('--write') });
+  const result = await storyIndex({ root, write: process.argv.includes('--write'), media: !process.argv.includes('--without-recordings') });
   console.log(`${result.count} complete story packs: ${result.ids.join(', ')}${process.argv.includes('--write') ? '; shared index updated' : ''}`);
 }

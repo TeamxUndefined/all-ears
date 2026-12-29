@@ -21,5 +21,8 @@ jobs:
           node-version: '22'
       - name: Install dependencies
         run: npm ci
+      # The recordings are not in the repository, so the story check here covers texts, plans and covers.
       - name: Run tests
-        run: npm test
+        run: node --test
+      - name: Check the stories
+        run: node scripts/stories.mjs --without-recordings

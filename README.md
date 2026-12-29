@@ -8,7 +8,7 @@ All Ears keeps the original words instead of replacing them with a summary. Rete
 
 ## Try it in one minute
 
-1. Open the app: start it on your machine as shown below.
+1. Open **[all-ears-liard.vercel.app](https://all-ears-liard.vercel.app)**.
 2. Keep the first story opened by the app and one of its two prepared wishes, then press **Listen to the story**. Chosen passages stay at natural speed while other passages can ease up to 1.4× by default. Doubt stays natural, and the voice settles to 1.0× before a wanted passage’s first word.
 3. Choose another story on the shelf. Try either prepared wish and notice how the choices change.
 4. While listening, use **This mattered** or **Not for me** to change the plan in that page. Use the speed control or choose **Skipped** under **How the rest plays**.
