@@ -33,6 +33,7 @@ export function makeDeck(element, items, { load, change = () => {}, failed = () 
   let ended = false;
   let turn = 0;
   let closed = false;
+  let transportRevision = 0; // explicit seeks and edits that relocate the playhead
 
   const fetchSound = (item) => {
     if (!loads.has(item)) {
@@ -114,6 +115,7 @@ export function makeDeck(element, items, { load, change = () => {}, failed = () 
     preservesPitch: true,
     get items() { return list; },
     get current() { return current; },
+    get transportRevision() { return transportRevision; },
     get waiting() { return waiting; },
     get ended() { return ended; },
     get paused() { return !wanted; },
@@ -126,6 +128,7 @@ export function makeDeck(element, items, { load, change = () => {}, failed = () 
       return start + Math.min(current.seconds, loaded() ? element.currentTime : offset);
     },
     set currentTime(time) {
+      transportRevision++;
       const to = locate(list, time);
       ended = false;
       offset = to.offset;
@@ -164,6 +167,7 @@ export function makeDeck(element, items, { load, change = () => {}, failed = () 
         list.push(found);
         list.sort((a, b) => a.order - b.order);
       }
+      transportRevision++;
       [current, offset, ended] = [found, 0, false];
       turn++;
       waiting = false;
@@ -177,6 +181,7 @@ export function makeDeck(element, items, { load, change = () => {}, failed = () 
       const at = list.findIndex((x) => x.id === id);
       if (at < 0) return false;
       const wasCurrent = list[at] === current;
+      if (at <= list.indexOf(current)) transportRevision++;
       const [removed] = list.splice(at, 1);
       if (wasCurrent) {
         current = list[Math.min(at, list.length - 1)];

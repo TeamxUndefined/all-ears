@@ -1,4 +1,5 @@
 import { makeStage } from './stage.mjs';
+import { makeLeafTurn, makePresentationClock } from './leaf-turn.mjs';
 import { makeThreadBar } from './thread-bar.mjs';
 import { pill } from './pill.mjs';
 import { clamp } from './maths.mjs';
@@ -18,6 +19,8 @@ const wishStatus = $('#wish-status');
 const page = document.documentElement;
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = makeStage($('#track'));
+const leafTurn = makeLeafTurn($('.book'), $('#passage'));
+const presentation = makePresentationClock();
 const clockText = (t) => Math.floor(Math.max(0, t) / 60) + ':' + String(Math.floor(Math.max(0, t) % 60)).padStart(2, '0');
 const say = (selector, text) => {
   const e = typeof selector === 'string' ? $(selector) : selector;
@@ -68,6 +71,7 @@ $('#theme').onclick = () => theme(page.dataset.theme === 'dark' ? 'light' : 'dar
 
 function show(view) {
   document.body.dataset.view = view;
+  if (view !== 'player') leafTurn.clear();
   if (view === 'bring') {
     // The book keeps the small place it has beside the wishes.
     document.body.dataset.view = 'ask';
@@ -138,11 +142,34 @@ function paint() {
   if (!passages.length || document.body.dataset.view !== 'player') return;
   const t = media.currentTime;
   if (replay && t >= replay.to - 0.03) {
-    media.currentTime = replay.back;
+    moveTo(replay.back);
     replay = null;
     return;
   }
   const p = passages.findLast((x) => x.start <= t + 0.005) ?? passages[0];
+  const jump = mode === 'skip' && !replay && !media.paused && !media.seeking && skipAt(passages, t);
+  if (jump) {
+    offerReplay(jump);
+    moveTo(jump.to);
+    return;
+  }
+  const wanted = samePitch && !replay && mode === 'faster' ? rateAt(passages, t, faster) : 1;
+  // A mark can change the speed in the middle of a word; glide there in a moment.
+  const now = performance.now();
+  const afterMark = now - lastMarkAt < 800;
+  const step = media.paused || !afterMark ? 1 : 0.003 * Math.min(100, now - lastFrame);
+  lastFrame = now;
+  const rate = clamp(wanted, media.playbackRate - step, media.playbackRate + step);
+  if (Math.abs(media.playbackRate - rate) > 0.002 || (rate === 1 && media.playbackRate !== 1)) media.playbackRate = rate;
+
+  seek.set(t);
+  say('#clock', `${clockText(t)} / ${clockText(recording.seconds)}`);
+  say('#pace', rate >= 1.05 ? `${(Math.round(rate * 10) / 10).toFixed(1)}× faster` : 'Natural speed');
+  say('#why', reason(p));
+  drawBookAt(smoothTime(t, rate, now));
+}
+
+function showPassageWords(p) {
   const words = own?.words ? own.words(p) : p.text;
   say('#folio', `${passages.indexOf(p) + 1} of ${passages.length}`);
   if (p.id !== shown) {
@@ -163,27 +190,19 @@ function paint() {
       el.style.fontSize = `${px}px`;
     }
   }
+}
 
-  const jump = mode === 'skip' && !replay && !media.paused && !media.seeking && skipAt(passages, t);
-  if (jump) {
-    offerReplay(jump);
-    media.currentTime = jump.to;
-    return;
-  }
-  const wanted = samePitch && !replay && mode === 'faster' ? rateAt(passages, t, faster) : 1;
-  // A mark can change the speed in the middle of a word; glide there in a moment.
-  const now = performance.now();
-  const afterMark = now - lastMarkAt < 800;
-  const step = media.paused || !afterMark ? 1 : 0.003 * Math.min(100, now - lastFrame);
-  lastFrame = now;
-  const rate = clamp(wanted, media.playbackRate - step, media.playbackRate + step);
-  if (Math.abs(media.playbackRate - rate) > 0.002 || (rate === 1 && media.playbackRate !== 1)) media.playbackRate = rate;
-
-  seek.set(t);
-  say('#clock', `${clockText(t)} / ${clockText(recording.seconds)}`);
-  say('#pace', rate >= 1.05 ? `${(Math.round(rate * 10) / 10).toFixed(1)}× faster` : 'Natural speed');
-  say('#why', reason(p));
-  stage.draw(smoothTime(t, rate, now), opened, lessMotion.matches);
+// Recorder and live player share one source-time clock; no seek, playback or network side effects.
+export function drawBookAt(sourceSeconds) {
+  if (!passages.length || document.body.dataset.view !== 'player' || !Number.isFinite(sourceSeconds)) return;
+  const p = passages.findLast(x => x.start <= sourceSeconds) ?? passages[0];
+  showPassageWords(p);
+  stage.draw(sourceSeconds, opened, lessMotion.matches);
+  leafTurn.draw(sourceSeconds, passages, {
+    fast: samePitch && !replay && mode === 'faster',
+    reduced: lessMotion.matches,
+    words: p => own?.words ? own.words(p) : p.text,
+  });
 }
 
 function reason(p) {
@@ -195,15 +214,14 @@ function reason(p) {
   return p.reason;
 }
 
-// Some browsers report the position only a few times a second; the silk must not stutter with it.
-let clock = 0;
-let clockAt = 0;
 function smoothTime(t, rate, now) {
-  const still = media.paused || loading || media.readyState < 2;
-  const guess = clock + (still ? 0 : (rate * Math.min(100, now - clockAt)) / 1000);
-  clockAt = now;
-  clock = Math.abs(t - guess) > 0.12 || still ? t : guess + (t - guess) * 0.08;
-  return clock;
+  return presentation.read(t, rate, now, !media.paused && !loading && media.readyState >= 2, media.transportRevision);
+}
+
+// Only intentional seeks can move the presentation clock backwards.
+function moveTo(t) {
+  presentation.reset(t);
+  media.currentTime = t;
 }
 
 let frame = 0; // one animation loop, however often the sound starts
@@ -240,6 +258,7 @@ function syncToggle() {
 
 for (const name of ['play', 'pause', 'ended', 'seeking', 'seeked', 'canplay', 'canplaythrough', 'loadedmetadata', 'waiting', 'playing', 'error']) {
   audio.addEventListener(name, () => {
+    if (name === 'seeking' && media === audio) presentation.reset(media.currentTime);
     if (name === 'waiting') loading = !audio.paused && audio.readyState < 3;
     if (name === 'play') loading = audio.readyState < 3;
     if (['playing', 'canplay', 'canplaythrough', 'pause', 'ended', 'error'].includes(name)) loading = false;
@@ -267,7 +286,7 @@ const seek = makeThreadBar($('#seek'), {
   say: (t) => position(t) + (passageAt(passages, t)?.decision === 'keep' ? ', about your wish' : ''),
   change(t) {
     replay = null;
-    media.currentTime = t;
+    moveTo(t);
     paint();
   },
 });
@@ -310,7 +329,7 @@ function offerReplay({ id, from, to }) {
   b.className = 'paper press';
   b.onclick = () => {
     replay = { to, back: replay?.back ?? media.currentTime };
-    media.currentTime = from;
+    moveTo(from);
     play();
   };
   $('#skips').hidden = false;
@@ -333,7 +352,7 @@ function listen(plan, from, badge) {
   $('#skips').hidden = true;
   $('#skips > div').replaceChildren();
   say('#wishbadge', badge);
-  media.currentTime = 0;
+  moveTo(0);
   media.playbackRate = 1;
   applyPlan();
   show('player');
