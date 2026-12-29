@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>All Ears</title>
+<meta name="description" content="Say what you want from a recording. Those parts stay at natural speed, the rest plays faster.">
+<link rel="icon" type="image/svg+xml" href="./brand.svg">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-view="ask" data-scene="monsoon">
+<header class="mast">
+<a href="./" class="brand" aria-label="All Ears home"
+        ><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <g fill="currentColor" fill-rule="evenodd" stroke="none">
+            <path
+              d="M17.1 3.2C23.7 3.2 28 8.2 28 15.5C28 21.5 25.6 25.5 22.9 28.8L19.4 25.8C17.9 27 16.1 27.6 14.1 27.6C7.7 27.6 4 23.2 4 16.9C4 10.4 8.4 5.5 14.1 5.5C16 5.5 17.7 6.1 19 7.2L17.1 3.2ZM15.7 10.7C12.5 10.7 10.3 13.2 10.3 16.9C10.3 20.5 12.4 22.8 15.7 22.8C18.9 22.8 21.1 20.5 21.1 16.9C21.1 13.2 18.9 10.7 15.7 10.7Z"
+            />
+          </g></svg
+        >All Ears</a
+      >
+<button id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark appearance">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 3.500v2M12 18.500v2M3.500 12h2M18.500 12h2M6 6l1.400 1.400M16.600 16.600 18 18M18 6l-1.400 1.400M7.400 16.600 6 18"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.500 14.500A7.500 7.500 0 0 1 9.500 5.500a7.500 7.500 0 1 0 9 9z"/></svg>
+<i></i>
+</button>
+</header>
+<main>
+<aside class="volume" aria-labelledby="booktitle">
+<div class="book">
+<div class="board"></div>
+<div class="page recto" id="passage" aria-live="off"><span id="partNo"></span><p id="words" dir="auto"></p><span class="folio" id="folio"></span></div>
+<div class="flap">
+<div class="cover" aria-hidden="true"><svg class="cover-art" preserveAspectRatio="xMidYMid slice" data-for="monsoon" viewBox="0 0 260 346" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="cloth" width="3.4" height="3.4" patternUnits="userSpaceOnUse">
+                      <path d="M0 .6H3.4M.6 0V3.4" fill="none" stroke="#375967" opacity=".12" stroke-width=".65" />
+                      <path d="M0 2.1H3.4M2.1 0V3.4" fill="none" stroke="#fff" opacity=".14" stroke-width=".55" />
+                    </pattern>
+                    <linearGradient id="coverC" x1=".05" x2=".9" y1="0" y2="1">
+                      <stop offset="0" stop-color="#a6cbd4" />
+                      <stop offset=".38" stop-color="#87b2be" />
+                      <stop offset="1" stop-color="#6e9dab" />
+                    </linearGradient>
+                    <linearGradient id="breastC" x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="#c1a78b" />
+                      <stop offset="1" stop-color="#ae7e67" />
+                    </linearGradient>
+                    <linearGradient id="wingC" x1="0" y1="0" x2="1" y2=".8">
+                      <stop stop-color="#698e98" />
+                      <stop offset="1" stop-color="#52727c" />
+                    </linearGradient>
+                    <filter id="press"><feDropShadow dx="0" dy=".7" stdDeviation=".4" flood-color="#d1e7e9" flood-opacity=".55" /></filter>
+                  </defs>
+                  <rect width="260" height="346" fill="url(#coverC)" />
+                  <rect width="260" height="346" fill="url(#cloth)" />
+                  <g transform="translate(8 0)" fill="none" stroke="#466d78" stroke-width="1" opacity=".64">
+                    <rect x="23" y="23" width="210" height="300" rx="11" />
+                    <rect x="27" y="27" width="202" height="292" rx="8" opacity=".45" />
+                    <path d="M116 44h24M122 302h12M128 36v16M128 296v12" />
+                  </g>
+                  <g transform="translate(4 6)" stroke="#42636c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#press)">
+                    <path d="M56 96Q130 62 204 96" fill="none" stroke-width="2" />
+                    <path d="M62 96q16 14 34 0q16 14 34 0q16 14 34 0q16 14 34 0" fill="#c1a78b" opacity=".85" />
+                    <g fill="none" stroke="#3b6978" opacity=".8">
+                      <path d="M88 122l-4 18M116 116l-4 22M148 124l-3 18M174 118l-4 20M130 144l-2 16M100 156l-3 14M160 158l-3 14" />
+                    </g>
+                    <path d="M130 176q6 10 0 16q-6-6 0-16z" fill="#7faaa9" />
+                    <path d="M88 214h84c0 24-18 38-42 38s-42-14-42-38z" fill="url(#breastC)" />
+                    <ellipse cx="130" cy="214" rx="42" ry="8" fill="#acbbaf" />
+                    <path d="M108 214c8 4 36 4 44 0M116 218c6 3 22 3 28 0" fill="none" opacity=".7" />
+                    <path d="M74 268q28-14 56 0t56 0" fill="none" opacity=".6" />
+                    <path d="M102 266l28-14l28 14l-14 8h-28z" fill="#e6dec8" />
+                    <path d="M130 252l-10 14h20z" fill="#c1a78b" opacity=".85" />
+                  </g>
+                </svg>
+<svg class="cover-art" preserveAspectRatio="xMidYMid slice" data-for="kites" viewBox="0 0 260 346" aria-hidden="true"><rect width="260" height="346" fill="url(#coverC)"/><rect width="260" height="346" fill="url(#cloth)"/><g transform="translate(8 0)" fill="none" stroke="#466d78" opacity=".64"><rect x="23" y="23" width="210" height="300" rx="11"/><rect x="27" y="27" width="202" height="292" rx="8" opacity=".45"/></g><g transform="translate(4 4)" stroke="#42636c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#press)"><path d="M138 78l44 56l-44 62l-44-62z" fill="url(#breastC)"/><path d="M138 78l44 56l-44 10z" fill="#7faaa9" opacity=".85"/><path d="M138 78v118M94 134q44-16 88 0" fill="none" stroke-width="1.2"/><path d="M130 196h16l6 18h-28z" fill="#acbbaf"/><path d="M138 214c-26 18 18 32-8 50" fill="none" stroke-width="1.3" opacity=".85"/><rect x="64" y="232" width="44" height="20" rx="6" fill="url(#wingC)" transform="rotate(-18 86 242)"/><path d="M68 238l36-12M72 246l36-12" stroke="#e6dec8" stroke-width="1" opacity=".8"/><circle cx="72" cy="112" r="2.2" fill="#e6dec8" stroke="none"/><circle cx="196" cy="96" r="1.8" fill="#e6dec8" stroke="none"/></g></svg>
+<svg class="cover-art" preserveAspectRatio="xMidYMid slice" data-for="sunday" viewBox="0 0 260 346" aria-hidden="true"><rect width="260" height="346" fill="url(#coverC)"/><rect width="260" height="346" fill="url(#cloth)"/><g transform="translate(8 0)" fill="none" stroke="#466d78" opacity=".64"><rect x="23" y="23" width="210" height="300" rx="11"/><rect x="27" y="27" width="202" height="292" rx="8" opacity=".45"/></g><g transform="translate(4 6)" stroke="#42636c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#press)"><circle cx="130" cy="126" r="38" fill="#acbbaf" opacity=".65"/><path d="M130 100v68M94 114l72-18M100 128l60-14M108 142l44-10" fill="none" stroke-width="1.8"/><path d="M102 168h56" fill="none" stroke-width="1.4"/><path d="M108 228h44l-5 36h-34z" fill="url(#breastC)"/><ellipse cx="130" cy="228" rx="22" ry="5" fill="#e6dec8"/><path d="M98 256c0 16 14 22 32 22s32-6 32-22" fill="#7faaa9" opacity=".9"/><path d="M118 210c-4-8 6-12 2-20M132 208c-4-8 6-12 2-20M146 212c-4-6 4-10 2-16" fill="none" stroke="#e6dec8" stroke-width="1.4" opacity=".9"/></g></svg>
+<svg class="cover-art" preserveAspectRatio="xMidYMid slice" data-for="letter" viewBox="0 0 260 346" aria-hidden="true"><rect width="260" height="346" fill="url(#coverC)"/><rect width="260" height="346" fill="url(#cloth)"/><g transform="translate(8 0)" fill="none" stroke="#466d78" opacity=".64"><rect x="23" y="23" width="210" height="300" rx="11"/><rect x="27" y="27" width="202" height="292" rx="8" opacity=".45"/></g><g transform="translate(4 6)" stroke="#42636c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#press)"><g transform="rotate(-6 130 174)"><rect x="64" y="126" width="132" height="92" rx="8" fill="#e6dec8"/><path d="M64 128l66 48l66-48" fill="#acbbaf" opacity=".6"/><path d="M108 168h44M108 182h34M108 196h24" fill="none" opacity=".5"/><circle cx="172" cy="148" r="14" fill="none" stroke="#a4583c" stroke-width="1.4"/><path d="M162 148h20" stroke="#a4583c" stroke-width="1"/></g><path d="M84 252c26-10 64-10 96 4" fill="none" stroke-width="1.3" opacity=".75"/></g></svg>
+<svg class="cover-art" preserveAspectRatio="xMidYMid slice" data-for="terrace" viewBox="0 0 260 346" aria-hidden="true"><rect width="260" height="346" fill="url(#coverC)"/><rect width="260" height="346" fill="url(#cloth)"/><g transform="translate(8 0)" fill="none" stroke="#466d78" opacity=".64"><rect x="23" y="23" width="210" height="300" rx="11"/><rect x="27" y="27" width="202" height="292" rx="8" opacity=".45"/></g><g transform="translate(4 4)" stroke="#42636c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#press)"><path d="M150 90a28 28 0 1 0 24 44a22 22 0 1 1-24-44z" fill="#e6dec8"/><circle cx="94" cy="96" r="2.2" fill="#e6dec8" stroke="none"/><circle cx="116" cy="80" r="1.8" fill="#e6dec8" stroke="none"/><circle cx="84" cy="126" r="1.8" fill="#e6dec8" stroke="none"/><path d="M62 140q34 10 60 38" fill="none" stroke-width="1.5"/><path d="M78 144q-12-18 6-26q4 18-6 26zM98 154q-10-16 8-22q2 16-8 22z" fill="#7faaa9"/><path d="M108 214c0-20 44-20 44 0c18 14 14 48-22 54c-36-6-40-40-22-54z" fill="url(#breastC)"/><ellipse cx="130" cy="198" rx="16" ry="5" fill="#acbbaf"/><path d="M66 268h128" fill="none" stroke-width="1.6"/></g></svg>
+<svg class="cover-art" preserveAspectRatio="xMidYMid slice" data-for="train" viewBox="0 0 260 346" aria-hidden="true"><rect width="260" height="346" fill="url(#coverC)"/><rect width="260" height="346" fill="url(#cloth)"/><g transform="translate(8 0)" fill="none" stroke="#466d78" opacity=".64"><rect x="23" y="23" width="210" height="300" rx="11"/><rect x="27" y="27" width="202" height="292" rx="8" opacity=".45"/></g><g transform="translate(4 4)" stroke="#42636c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#press)"><rect x="74" y="88" width="112" height="128" rx="20" fill="#52727c"/><rect x="82" y="96" width="96" height="112" rx="14" fill="#acbbaf"/><path d="M82 168q26-18 52-4t44-10v54h-96z" fill="#7faaa9"/><circle cx="152" cy="126" r="14" fill="#e6dec8"/><path d="M82 184h96M82 196h96" stroke="#e6dec8" stroke-width="1" opacity=".55"/><path d="M66 226h128v10h-128z" fill="#c1a78b"/><path d="M98 236h22l-3 28h-16zM140 236h22l-3 28h-16z" fill="url(#breastC)"/><path d="M106 220c-3-7 5-11 2-18M150 220c-3-7 5-11 2-18" fill="none" stroke="#e6dec8" stroke-width="1.3" opacity=".85"/></g></svg>
+<svg class="cover-art" preserveAspectRatio="xMidYMid slice" data-for="own" viewBox="0 0 260 346" aria-hidden="true"><rect width="260" height="346" fill="url(#coverC)"/><rect width="260" height="346" fill="url(#cloth)"/><g transform="translate(8 0)" fill="none" stroke="#466d78" opacity=".64"><rect x="23" y="23" width="210" height="300" rx="11"/><rect x="27" y="27" width="202" height="292" rx="8" opacity=".45"/></g><g fill="none" stroke="#42636c" stroke-width="1.6" stroke-linecap="round" filter="url(#press)"><path d="M70 172c20 0 26-24 44-24s20 48 36 48 18-24 40-24"/><path d="M100 236h60M112 252h36" opacity=".6"/></g></svg>
+<span class="hinge"></span></div>
+<div class="lining" aria-hidden="true"></div>
+<div class="page verso"><span id="tagChapterIn"></span><strong id="titleIn"></strong><span id="authorIn"></span><svg class="ornament" viewBox="0 0 120 24" aria-hidden="true"><path d="M4 12c14 0 18-7 30-7s14 14 26 14 14-14 26-14 16 7 30 7" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/></svg></div>
+</div>
+</div>
+<div class="about"><b id="tagChapter"></b><h1 id="booktitle" dir="auto"></h1><p id="titleEn" class="title-en"></p><p id="author"></p><p class="meta"><span id="langMeta"></span> <span id="duration"></span></p></div>
+</aside>
+<article id="panel" aria-label="Listening">
+<section id="ask">
+<h2>What do you want from this?</h2>
+<p class="lede">The parts you want stay at natural speed. The rest plays faster.</p>
+<fieldset><legend class="sr">Choose your listening wish</legend>
+<label class="wish"><input type="radio" name="wish" value="0" checked><i class="mark"></i><span><strong></strong><small></small></span></label>
+<label class="wish"><input type="radio" name="wish" value="1"><i class="mark"></i><span><strong></strong><small></small></span></label>
+<label class="wish"><input type="radio" name="wish" value="custom"><i class="mark"></i><span><strong>Something else</strong><small>Tell us what matters to you.</small></span></label>
+</fieldset>
+<div id="own-wish" hidden>
+<div class="field"><label for="wish-text" class="sr">Your listening wish</label><input id="wish-text" type="text" autocomplete="off" maxlength="240" placeholder="I want to hear about…"><button type="button" id="say-wish" class="cloth round" aria-label="Say your wish" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button></div>
+<p id="wish-status" role="status" aria-live="polite"></p>
+<p class="fine">Your wish and the transcript go to Sarvam, and your voice if you speak it. This app keeps nothing; Sarvam has its own rules.</p>
+</div>
+<div class="go"><button id="begin" type="button" class="cloth press" disabled><span></span></button><button id="plain-own" class="paper press" type="button" hidden>Listen at natural speed</button></div>
+<div class="bring-card"><h3>Or bring your own</h3><div class="ways"><button type="button" class="paper press" data-bring="paste">Paste text</button><button type="button" class="paper press" data-bring="file">PDF, photo or audio</button><button type="button" class="paper press" data-bring="record">Record</button></div></div>
+<div class="shelf"><h3>Also on the shelf</h3><div class="others"><button type="button" data-scene="monsoon"><i class="mini" aria-hidden="true"></i><span></span></button><button type="button" data-scene="kites"><i class="mini" aria-hidden="true"></i><span></span></button><button type="button" data-scene="sunday"><i class="mini" aria-hidden="true"></i><span></span></button><button type="button" data-scene="letter"><i class="mini" aria-hidden="true"></i><span></span></button><button type="button" data-scene="terrace"><i class="mini" aria-hidden="true"></i><span></span></button><button type="button" data-scene="train"><i class="mini" aria-hidden="true"></i><span></span></button></div></div>
+</section>
+<section id="bring" hidden aria-labelledby="bring-title">
+<div class="top"><button id="bring-back" type="button" class="paper round" aria-label="Back to the sample chapter"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9.500c-4.500 0-8.500-.8-15 2.500M10 6.500c-1 2.500-2.600 4.300-5 5.500 2.300.9 4 2.500 5.200 5"/></svg></button></div>
+<h2 id="bring-title">Bring your own.</h2>
+<div id="bring-pick">
+<p class="lede">A chapter, pages or a lecture. Say what you want, hear that part.</p>
+<div class="sheet"><label for="paste" class="sr">Paste your text</label><textarea id="paste" rows="5" dir="auto" placeholder="Paste text or a transcript here…"></textarea></div>
+<div class="go"><button id="use-paste" type="button" class="cloth press">Use this text</button></div>
+<div class="drop"><p>Or drop a file here: a PDF, photos of pages, audio or a text file.</p><div class="ways"><button id="pick" type="button" class="paper press">Choose a file</button><button id="record" type="button" class="paper press" aria-pressed="false"><span>Record</span></button></div></div>
+<input id="file" type="file" hidden multiple accept=".txt,.md,.srt,.vtt,.pdf,.jpg,.jpeg,.png,audio/*,text/plain,application/pdf,image/jpeg,image/png" tabindex="-1" aria-hidden="true">
+<p class="fine">At most 20,000 letters, 10 pages (a PDF up to 4 MB) or 20 minutes of audio at a time. There is a daily limit.</p>
+<p class="fine" id="left"></p>
+<p class="fine">All Ears keeps nothing: no file and no text is saved by us. Sarvam does the reading; it keeps uploaded PDFs and photos for a while (its pages say 8 days in one place and 45 in another).</p>
+</div>
+<div id="bring-have" hidden>
+<div class="paper have"><div><strong id="have-name" dir="auto"></strong><span id="have-about"></span></div><button id="change-material" type="button" class="paper press">Change</button></div>
+<div class="field"><label for="own-text" class="sr">Your listening wish</label><input id="own-text" type="text" autocomplete="off" maxlength="240" placeholder="I want to hear about…"><button type="button" id="own-say" class="cloth round say" aria-label="Say your wish" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button></div>
+<h3 id="lang-label">Hear it in</h3>
+<div class="lv-pill" id="lang" role="radiogroup" aria-labelledby="lang-label"><button type="button" role="radio" aria-checked="true" data-code="" lang="en">As it is</button><button type="button" role="radio" aria-checked="false" data-code="hi-IN" lang="hi">हिन्दी</button><button type="button" role="radio" aria-checked="false" data-code="gu-IN" lang="gu">ગુજરાતી</button><button type="button" role="radio" aria-checked="false" data-code="en-IN" lang="en">English</button><button type="button" role="radio" aria-checked="false" data-code="bn-IN" lang="bn">বাংলা</button><button type="button" role="radio" aria-checked="false" data-code="mr-IN" lang="mr">मराठी</button><button type="button" role="radio" aria-checked="false" data-code="ta-IN" lang="ta">தமிழ்</button><button type="button" role="radio" aria-checked="false" data-code="te-IN" lang="te">తెలుగు</button><button type="button" role="radio" aria-checked="false" data-code="kn-IN" lang="kn">ಕನ್ನಡ</button><button type="button" role="radio" aria-checked="false" data-code="ml-IN" lang="ml">മലയാളം</button><button type="button" role="radio" aria-checked="false" data-code="pa-IN" lang="pa">ਪੰਜਾਬੀ</button><button type="button" role="radio" aria-checked="false" data-code="od-IN" lang="or">ଓଡ଼ିଆ</button></div>
+<div class="go"><button id="own-listen" type="button" class="cloth press">Listen</button><button id="own-read" type="button" class="paper press" hidden>Read it as text</button><button id="own-natural" type="button" class="paper press" hidden>Listen at natural speed</button></div>
+<p class="fine">Your wish and the words go to Sarvam. All Ears keeps nothing; Sarvam has its own rules.</p>
+</div>
+<div id="bring-progress" hidden><p id="bring-step" aria-live="polite"></p><div id="bring-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div><button id="cancel" type="button" class="paper press">Cancel</button></div>
+<p id="bring-status" role="status" aria-live="polite"></p>
+<div id="bring-list" class="skim" hidden><h3>The words. Tap a passage to hear it.</h3><div></div></div>
+</section>
+<section id="player" hidden>
+<div class="top"><button id="back" type="button" class="paper round" aria-label="Change your wish"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9.500c-4.500 0-8.500-.8-15 2.500M10 6.500c-1 2.500-2.600 4.300-5 5.500 2.300.9 4 2.500 5.200 5"/></svg></button><span id="wishbadge"></span></div>
+<h2 class="scene"></h2>
+<div id="track"></div>
+<div class="transport">
+<button id="toggle" type="button" class="cloth" data-playing="false" aria-label="Play"><i class="left"></i><i class="right"></i></button>
+<div class="timeline"><div class="times"><b id="pace"></b><span id="clock"></span></div><div id="seek"></div></div>
+</div>
+<p id="why"></p>
+<div class="feed"><button id="yes" type="button" class="paper press" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 15.5c4 0 6.200-1 8-3.500 1.900-2.700 4-5.500 6.500-4.500 2.600 1.100 1.600 5-1.400 5.400-3.300.4-5.200-2-7.400-4C6.300 7.200 3.400 8 3.700 10.400c.3 2.500 3.900 3.100 6.500 2.900 3.700-.3 6.300 2.200 11.300 2.200"/></svg><span>This mattered</span></button><button id="no" type="button" class="paper press" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 8c3 0 3.500 2.500 6 2.500S12 7 14.500 7 18 9 21.500 9M6 16c2.500 0 3-1.600 5-1.600s2.700 2.600 5 2.600 2.600-1.300 5-1.300" opacity=".95"/></svg><span>Not for me</span></button></div>
+<p id="change" role="status"></p>
+<div id="controls"><button type="button" id="more" aria-expanded="false" aria-controls="choices"><span>How the rest plays</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"><path d="M4 9c3.500 0 5 6 8 6s4.500-6 8-6"/></svg></button>
+<div id="choices" inert><div>
+<div class="lv-pill lv-pill--s" id="mode" role="radiogroup" aria-label="What happens with the other parts"><button type="button" role="radio" aria-checked="true">Faster</button><button type="button" role="radio" aria-checked="false">Skipped</button></div>
+<div class="speed"><span id="speedOut"></span><div id="speed"></div></div>
+<div id="skips" hidden><h3>Skipped, tap to hear</h3><div></div></div>
+</div></div></div>
+<div id="rest" class="skim" hidden><h3>The rest, as text. Tap one to hear it.</h3><div></div></div>
+<p id="source" class="fine"></p>
+</section>
+<p id="error" role="alert" hidden></p>
+</article>
+</main>
+<footer>The voices are synthetic, made with Sarvam Bulbul. Six original nostalgic stories from across India.</footer>
+<audio id="audio" preload="none"></audio>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

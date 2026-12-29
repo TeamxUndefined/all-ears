@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { decide, isVague } from '../public/decide.mjs';
+import { withMarks } from '../public/plan.mjs';
+
+const parts = ['a', 'b', 'c', 'd'].map((id, i) => ({ id, text: id, topics: i % 2 ? ['door'] : ['tea'] }));
+const say = (...labels) => Object.fromEntries(labels.map((l, i) => [parts[i].id, l]));
+const decisions = (plan) => plan.parts.map((p) => p.decision);
+
+test('faster only where both readings agree that a passage does not matter', () => {
+  const plan = decide(say('rest', 'rest', 'keep', 'rest'), say('rest', 'rest', 'keep', 'keep'), parts, 'the door');
+  assert.deepEqual(decisions(plan), ['rest', 'unsure', 'keep', 'unsure']);
+  assert.equal(plan.parts[1].basis, 'lead-in');
+});
+test('one missing reading means no plan at all', () => {
+  assert.equal(decide(null, say('rest', 'rest', 'keep', 'rest'), parts, 'the door').status, 'unavailable');
+});
+test('nothing found, or nothing asked, never speeds anything up', () => {
+  const none = say('rest', 'rest', 'rest', 'rest');
+  assert.equal(decide(none, none, parts, 'Where are the elephants?').status, 'needs-clarification');
+  for (const wish of ['', '  ', 'whatever', 'कुछ भी', 'કંઈ પણ']) assert.ok(isVague(wish), wish);
+});
+test('when one reading misses the subject the other one counts, and faster still needs both', () => {
+  const plan = decide(say('rest', 'rest', 'rest', 'rest'), say('rest', 'rest', 'keep', 'unsure'), parts, 'the door');
+  assert.deepEqual(decisions(plan), ['rest', 'unsure', 'keep', 'unsure']);
+});
+test('marks: this mattered protects, not for me speeds up, but never what both readings chose', () => {
+  const plan = [
+    { id: 'a', decision: 'unsure', basis: 'doubt' },
+    { id: 'b', decision: 'rest', basis: 'rest' },
+    { id: 'c', decision: 'unsure', basis: 'doubt' },
+    { id: 'd', decision: 'keep', basis: 'keep' },
+  ];
+  assert.deepEqual(
+    withMarks(plan, parts, { a: 'not-for-me' }).map((p) => p.decision),
+    ['rest', 'rest', 'rest', 'keep'],
+  );
+  assert.deepEqual(
+    withMarks(plan, parts, { b: 'not-for-me' }).map((p) => p.decision),
+    ['unsure', 'rest', 'unsure', 'keep'],
+  );
+  assert.deepEqual(
+    withMarks(plan, parts, { b: 'mattered' }).map((p) => p.decision),
+    ['unsure', 'keep', 'unsure', 'keep'],
+  );
+});

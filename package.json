@@ -1,0 +1,14 @@
+{
+  "name": "all-ears",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Say what you want from a recording. Those parts stay at natural speed, the rest plays faster.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/node.mjs",
+    "test": "node --test",
+    "recordings": "node tools/make-recordings.mjs"
+  }
+}

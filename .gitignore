@@ -1,0 +1,8 @@
+# The recordings are synthetic speech; Sarvam does not allow passing them on as loose files.
+/public/assets/*.m4a
+/public/assets/*.wav
+/node_modules/
+/.wrangler/
+.env*
+.dev.vars*
+.DS_Store

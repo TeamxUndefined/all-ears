@@ -1,0 +1,9 @@
+# Vercel CLI uploads everything not listed here, also files git ignores. So: nothing but what runs.
+# public/assets/*.m4a is gitignored and must go up, which is why the deploy is from the CLI.
+/*
+!/api
+!/server
+!/public
+!/vercel.json
+!/package.json
+public/**/.*

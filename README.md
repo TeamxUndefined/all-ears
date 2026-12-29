@@ -1,0 +1,67 @@
+# All Ears
+
+**Choose what matters in a story or recording. Those passages stay at natural speed; the rest can play faster.**
+
+![All Ears playing a Gujarati passage from the night train at natural speed](docs/wide.png)
+
+All Ears keeps the original words instead of replacing them with a summary. Six short, original stories show how it works: Hindi rain in a lane, Gujarati kites, a Tamil Sunday, a Bengali letter, a Marathi summer terrace, and a night train told in those five languages plus English.
+
+## Try it in one minute
+
+You need Node.js 22 or newer. There are no runtime packages to install.
+
+```sh
+SARVAM_API_KEY=your-key npm run recordings
+npm start
+```
+
+Open **http://127.0.0.1:8424**. The recordings command makes paid Sarvam calls and creates all six WAV files; do not put a real key in a file or commit it.
+
+1. On **पहली बारिश**, leave the first prepared wish selected and press **Listen to the story**. Passages chosen for that wish stay at natural speed while other passages ease faster.
+2. Go back and choose **रात की गाड़ी** on the shelf. Try its prepared wish about tea and shared food.
+3. While listening, use **This mattered** or **Not for me** to change the plan in that page. Use the speed control or choose **Skipped** under **How the rest plays**.
+
+The prepared wishes do not make live model calls. The page, prepared plans, and any recordings you have already generated work without a server key; missing sample audio must first be generated. Custom wishes and your own material need a key when you start the server:
+
+```sh
+SARVAM_API_KEY=your-key npm start
+```
+
+Run the local checks separately:
+
+```sh
+npm test
+```
+
+## How it works
+
+For a custom wish about a sample, the server sends two differently worded reading requests to Sarvam 105B and one presence request to Sarvam Prism at the same time. Plain rules then make the playback plan: a passage plays faster only when both readings agree it is not needed; doubt and the lead-in to a wanted passage stay at natural speed.
+
+The two wishes on each story card use checked-in plans made earlier. The six story texts and passage times are also checked in. `npm run recordings` reads those texts, asks Bulbul v4 Flash for each language stretch, and writes new audio and passage times.
+
+For your own material, the app accepts pasted text or transcripts, PDFs, page photos, and audio. Document AI reads pages, Saaras v4 transcribes audio and spoken wishes, and the same two-readings-plus-presence step chooses passages. Text and pages are voiced with Bulbul v4 Flash; your own audio keeps its recorded voice. Translation with Mayura or Sarvam Translate happens only when you choose another language.
+
+The playback rules and speed curves are in [public/decide.mjs](public/decide.mjs) and [public/pace.mjs](public/pace.mjs). The server routes are in [server/api.mjs](server/api.mjs) and [server/own.mjs](server/own.mjs).
+
+## Limits
+
+- One input can contain at most 20,000 letters, 10 pages, a 4 MB PDF, or 20 minutes of audio.
+- The server's paid routes check usage and spending allowances before calling Sarvam.
+- Selection is passage-level; a passage can contain several sentences or part of one long sentence.
+- Generated sample audio is not committed. Each recordings run makes new paid calls and rewrites the six audio files and their timing data.
+- A live wish can return no plan or a clarification request; **Listen at natural speed** is then offered. Feedback buttons can overrule passages.
+- The automated tests use fake Sarvam responses. They do not measure recognition or transcription accuracy with a live account.
+
+## Privacy
+
+Your wish, transcript, and spoken voice go to Sarvam when those features are used. Your own text, pages, and audio are also sent there for reading, transcription, translation, or speech as needed.
+
+The app does not save your wish, voice, text, pages, or audio to its own storage. Sarvam's retention rules apply to material sent to it. The hosted adapters use daily counters and a salted hash of a visitor's network address rather than storing that address directly.
+
+Do not submit private or sensitive material to a public deployment you do not control.
+
+## Licence and credits
+
+The code and original stories are under Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). The included DM Sans and Noto Sans fonts are under the SIL Open Font License 1.1; their licence texts are in [public/fonts](public/fonts). All sample voices are synthetic.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and [SECURITY.md](SECURITY.md) for private security reports.
