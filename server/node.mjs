@@ -93,7 +93,7 @@ export function createServer({ key, fetchImpl, env = process.env } = {}) {
           left,
           money,
           fetchImpl,
-          recording: async (name) => ['m4a', 'wav'].find((extension) => existsSync(new URL(`assets/${name}.${extension}`, root))) ?? null,
+          recording: async (name) => ['m4a', 'wav'].find((extension) => existsSync(new URL(`stories/${name}/recording.${extension}`, root))) ?? null,
         });
         res.writeHead(answer.status, Object.fromEntries(answer.headers));
         return res.end(await answer.text());

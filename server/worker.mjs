@@ -57,7 +57,7 @@ export default {
         money,
         recording: async (name) => {
           for (const extension of ['m4a', 'wav']) {
-            const result = await env.ASSETS.fetch(new Request(new URL(`/assets/${name}.${extension}`, url), { method: 'HEAD' }));
+            const result = await env.ASSETS.fetch(new Request(new URL(`/stories/${name}/recording.${extension}`, url), { method: 'HEAD' }));
             if (result.ok) return extension;
           }
           return null;

@@ -1,0 +1,23 @@
+{
+ "chapter": "Hindi · Story one",
+ "title": "बीरबल की खिचड़ी",
+ "titleEn": "Birbal’s Khichdi",
+ "author": "हिन्दी · अकबर और बीरबल",
+ "heading": "इतनी दूर से खिचड़ी पकेगी?",
+ "meta": "हिन्दी · Hindi",
+ "noun": "story",
+ "wishes": [
+  [
+   "ठंडे तालाब वाला आदमी",
+   "What happened to the poor man in the cold pond?",
+   "The man in the cold pond"
+  ],
+  [
+   "बीरबल की खिचड़ी का राज़",
+   "What was Birbal really doing with his khichdi?",
+   "The trick with the khichdi"
+  ]
+ ],
+ "language": "hi-IN",
+ "order": 1
+}

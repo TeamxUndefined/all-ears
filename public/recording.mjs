@@ -5,7 +5,7 @@ export async function recordingSource(name, fetchImpl = fetch) {
     const response = await fetchImpl(`./api/recording?name=${name}`, { cache: 'no-store' });
     if (!response.ok) return null;
     const { source } = await response.json();
-    return source === 'm4a' || source === 'wav' ? `./assets/${name}.${source}` : null;
+    return source === 'm4a' || source === 'wav' ? `./stories/${name}/recording.${source}` : null;
   } catch {
     return null;
   }

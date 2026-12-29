@@ -5,14 +5,8 @@ import { MONEY } from './allowance.mjs';
 import { handleOwn } from './own.mjs';
 import { judgeWish } from './judge.mjs';
 import { cleanWish, hearWish, voiceType, MAX_VOICE_BYTES } from './voice.mjs';
-import monsoon from '../public/assets/monsoon.json' with { type: 'json' };
-import kites from '../public/assets/kites.json' with { type: 'json' };
-import sunday from '../public/assets/sunday.json' with { type: 'json' };
-import letter from '../public/assets/letter.json' with { type: 'json' };
-import terrace from '../public/assets/terrace.json' with { type: 'json' };
-import train from '../public/assets/train.json' with { type: 'json' };
-
-export const scenes = { monsoon, kites, sunday, letter, terrace, train };
+import { scenes as catalogued } from './catalogue.mjs';
+export const scenes = catalogued;
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -48,6 +42,7 @@ async function readLimited(request, max) {
  */
 export async function handleApi(request, { key, take, spend = async () => false, refund, sleep, left = async () => null, money = MONEY, fetchImpl, recording = async () => null }) {
   const url = new URL(request.url);
+  if (url.pathname === '/health' || url.pathname === '/api/health') return json(200, { ok: true });
   if (url.pathname === '/api/status' && request.method === 'GET') return json(200, { live: Boolean(key) });
   if (url.pathname === '/api/recording' && request.method === 'GET') {
     const name = url.searchParams.get('name');

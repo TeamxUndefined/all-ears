@@ -1,0 +1,23 @@
+{
+ "chapter": "Tamil · Story five",
+ "title": "வாயாடி ஆமை",
+ "titleEn": "The Tortoise Who Couldn’t Stop Talking",
+ "author": "தமிழ் · பஞ்சதந்திரக் கதை",
+ "heading": "பேசவே கூடாது!",
+ "meta": "தமிழ் · Tamil",
+ "noun": "story",
+ "wishes": [
+  [
+   "குச்சியும் பறந்த கதையும்",
+   "How did the tortoise get into the air?",
+   "The stick and the flight"
+  ],
+  [
+   "பேசியதால் விழுந்த கதை",
+   "What happened because he could not stay quiet?",
+   "The talking and the fall"
+  ]
+ ],
+ "language": "ta-IN",
+ "order": 5
+}

@@ -1,0 +1,23 @@
+{
+ "chapter": "Bengali · Story six",
+ "title": "বাচাল কচ্ছপ",
+ "titleEn": "The Tortoise Who Couldn’t Stop Talking",
+ "author": "বাংলা · পঞ্চতন্ত্রের গল্প",
+ "heading": "কথা বলবি না!",
+ "meta": "বাংলা · Bengali",
+ "noun": "story",
+ "wishes": [
+  [
+   "লাঠি আর ওড়ার গল্প",
+   "How did the tortoise get into the air?",
+   "The stick and the flight"
+  ],
+  [
+   "কথা বলেই পড়ে গেল",
+   "What happened because he could not stay quiet?",
+   "The talking and the fall"
+  ]
+ ],
+ "language": "bn-IN",
+ "order": 6
+}

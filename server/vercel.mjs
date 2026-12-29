@@ -129,7 +129,7 @@ export function createVercelHandler({
 async function recording(name, fetchImpl, requestUrl) {
   for (const extension of ['m4a', 'wav']) {
     try {
-      const response = await fetchImpl(new URL(`/assets/${name}.${extension}`, requestUrl.origin), { method: 'HEAD' });
+      const response = await fetchImpl(new URL(`/stories/${name}/recording.${extension}`, requestUrl.origin), { method: 'HEAD' });
       if (response.ok) return extension;
     } catch {
       // Try the other recording type.

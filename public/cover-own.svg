@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="346" class="cover-art" preserveAspectRatio="xMidYMid slice" data-for="own" viewBox="0 0 260 346" aria-hidden="true"><defs>
+                    <pattern id="cloth" width="3.4" height="3.4" patternUnits="userSpaceOnUse">
+                      <path d="M0 .6H3.4M.6 0V3.4" fill="none" stroke="#375967" opacity=".12" stroke-width=".65" />
+                      <path d="M0 2.1H3.4M2.1 0V3.4" fill="none" stroke="#fff" opacity=".14" stroke-width=".55" />
+                    </pattern>
+                    <linearGradient id="coverC" x1=".05" x2=".9" y1="0" y2="1">
+                      <stop offset="0" stop-color="#a6cbd4" />
+                      <stop offset=".38" stop-color="#87b2be" />
+                      <stop offset="1" stop-color="#6e9dab" />
+                    </linearGradient>
+                    <linearGradient id="breastC" x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="#c1a78b" />
+                      <stop offset="1" stop-color="#ae7e67" />
+                    </linearGradient>
+                    <linearGradient id="wingC" x1="0" y1="0" x2="1" y2=".8">
+                      <stop stop-color="#698e98" />
+                      <stop offset="1" stop-color="#52727c" />
+                    </linearGradient>
+                    <filter id="press"><feDropShadow dx="0" dy=".7" stdDeviation=".4" flood-color="#d1e7e9" flood-opacity=".55" /></filter>
+                  </defs><rect width="260" height="346" fill="url(#coverC)"/><rect width="260" height="346" fill="url(#cloth)"/><g transform="translate(8 0)" fill="none" stroke="#466d78" opacity=".64"><rect x="23" y="23" width="210" height="300" rx="11"/><rect x="27" y="27" width="202" height="292" rx="8" opacity=".45"/></g><g fill="none" stroke="#42636c" stroke-width="1.6" stroke-linecap="round" filter="url(#press)"><path d="M70 172c20 0 26-24 44-24s20 48 36 48 18-24 40-24"/><path d="M100 236h60M112 252h36" opacity=".6"/></g></svg>

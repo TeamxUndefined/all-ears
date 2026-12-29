@@ -1,0 +1,72 @@
+[
+ {
+  "wish": "What happened to the ball in the last over?",
+  "parts": [
+   {
+    "id": "G01",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "G02",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "G03",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "G04",
+    "basis": "lead-in",
+    "decision": "unsure"
+   },
+   {
+    "id": "G05",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "G06",
+    "basis": "rest",
+    "decision": "rest"
+   }
+  ]
+ },
+ {
+  "wish": "What happened in class the next morning?",
+  "parts": [
+   {
+    "id": "G01",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "G02",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "G03",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "G04",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "G05",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "G06",
+    "basis": "rest",
+    "decision": "rest"
+   }
+  ]
+ }
+]

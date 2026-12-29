@@ -1,6 +1,9 @@
 // Hinged, inextensible strip of paper. Pure geometry; all dimensions below are page widths.
 // No timers, media methods, network requests or reads of CSS animation time.
 export const TURN_MS = 600;
+// Each fast leaf completes its own 700ms; the stagger is additional time.
+export const FAST_LEAF_MS = 700;
+const FAST_LAST_OFFSET_MS = 135;
 export const STRIPS = 20;
 const PI=Math.PI;
 const clamp=x=>Math.min(1,Math.max(0,x));
@@ -22,7 +25,7 @@ export function passageTurn(startMs,mode='selected',key=0,{phone=false,reduced=f
   // One real departing leaf carries text; faster passages get two thin follower leaves.
   const offsets=mode==='fast'&&!phone ? [0,70,135] : [0];
   return offsets.map((offset,i)=>({
-    start:startMs+offset, duration:mode==='fast'? (phone?530:565):TURN_MS,
+    start:startMs+offset, duration:mode==='fast'? (phone?530:FAST_LEAF_MS):TURN_MS,
     key, follower:i>0, layer:i, phone
   }));
 }
@@ -95,8 +98,10 @@ export function passageFrame(t, rows, {fast=true,phone=false,reduced=false}={}) 
   for(let i=rows.length-1;i>0;i--){
     const at=rows[i].start,age=(t-at)*1000;
     if(age<0) continue;
-    if(age>=TURN_MS) break;
     const mode=fast&&rows[i].decision==='rest'?'fast':'selected';
+    const horizon=mode==='fast' ? FAST_LEAF_MS + FAST_LAST_OFFSET_MS * 2 : TURN_MS;
+    // A fast group ends only after every staggered leaf has completed 700ms.
+    if(age>=horizon) continue;
     candidates.unshift(...passageTurn(at*1000,mode,i-1,{phone}));
   }
   // The outgoing text must stay above its trailing sheets. More recent passage

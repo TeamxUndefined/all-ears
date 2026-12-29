@@ -2,6 +2,7 @@ import test from 'node:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { byteRange, handleApi, scenes } from '../server/api.mjs';
+import { firstStory, preparedWish } from '../tools/test-stories.mjs';
 import { LIMITS, network, takeOne } from '../server/allowance.mjs';
 import { createServer } from '../server/node.mjs';
 import vercelEntry, { createVercelHandler, SPEND_LUA, VERCEL_MONEY } from '../server/vercel.mjs';
@@ -9,7 +10,7 @@ import vercelEntry, { createVercelHandler, SPEND_LUA, VERCEL_MONEY } from '../se
 const SITE = 'https://all-ears.example';
 const post = (path, body, headers = {}) =>
   new Request(SITE + path, { method: 'POST', body, headers: { origin: SITE, 'content-type': 'application/json', ...headers } });
-const wish = (text, scene = 'monsoon') => post('/api/wish', JSON.stringify({ scene, wish: text }));
+const wish = (text, scene = firstStory) => post('/api/wish', JSON.stringify({ scene, wish: text }));
 const yes = async () => true;
 
 /** Stands in for Sarvam: answers with the given labels and copies the ids back. */
@@ -33,7 +34,7 @@ const LABELS = ['rest', 'rest', 'keep', 'keep', 'rest', 'rest', 'rest', 'rest', 
 
 test('a wish asks Prism once and 105B twice, in different words, and comes back as a plan', async () => {
   const { calls, fetchImpl } = sarvam(LABELS);
-  const answer = await handleApi(wish('How did Martha show kindness?'), { key: 'secret-key', take: yes, fetchImpl });
+  const answer = await handleApi(wish(preparedWish), { key: 'secret-key', take: yes, fetchImpl });
   const text = await answer.text();
   const plan = JSON.parse(text);
   assert.equal(plan.status, 'ready');
@@ -44,11 +45,17 @@ test('a wish asks Prism once and 105B twice, in different words, and comes back 
   assert.ok(JSON.parse(a.messages[1].content).request_id.length < 24, 'long ids get miscopied by the model');
   assert.ok(!text.includes('secret-key'));
 });
+const withoutLastPart = (envelope) => {
+  const clone = structuredClone(envelope);
+  clone.choices[0].message.content = clone.choices[0].message.content.replace(`,"${scenes[firstStory].parts.at(-1).id}":"rest"`, '');
+  return clone;
+};
+
 test('cut off, miscopied or incomplete answers never become a plan', async () => {
   const broken = [
     (e) => ({ choices: [{ ...e.choices[0], finish_reason: 'length' }] }),
     (e) => ({ choices: [{ ...e.choices[0], message: { content: e.choices[0].message.content.replace('wish-', 'wisj-') } }] }),
-    (e) => ({ choices: [{ ...e.choices[0], message: { content: e.choices[0].message.content.replace(/,"M06":"\w+"/, '') } }] }),
+    withoutLastPart,
     () => ({ choices: [] }),
   ];
   for (const change of broken) {
@@ -122,7 +129,7 @@ test('the local server gives out the page and nothing outside its folder', async
   const base = `http://127.0.0.1:${server.address().port}`;
   const get = async (path) => (await fetch(base + path)).status;
   assert.equal(await get('/'), 200);
-  assert.equal(await get('/assets/monsoon.json'), 200);
+  assert.equal(await get(`/stories/${firstStory}/text.json`), 200);
   for (const path of ['/../package.json', '/%2e%2e/package.json', '/server/api.mjs', '/.env', '/assets/'])
     assert.equal(await get(path), 404, path);
   assert.deepEqual(await (await fetch(base + '/api/status')).json(), { live: false });
@@ -200,7 +207,7 @@ test('vercel adapter enforces Redis limit, hashes IP, and never leaks keys', asy
   });
   assert.deepEqual(await (await handler(new Request(SITE + '/api/status'))).json(), { live: true });
 
-  const ok = await handler(post('/api/wish', JSON.stringify({ scene: 'monsoon', wish: 'grandmother?' }), { 'x-forwarded-for': '203.0.113.42, 10.0.0.1' }));
+  const ok = await handler(post('/api/wish', JSON.stringify({ scene: firstStory, wish: `${preparedWish} — is there a warm drink?` }), { 'x-forwarded-for': '203.0.113.42, 10.0.0.1' }));
   const okText = await ok.text();
   assert.equal(ok.status, 200);
   assert.equal(JSON.parse(okText).status, 'ready');
@@ -217,7 +224,7 @@ test('vercel adapter enforces Redis limit, hashes IP, and never leaks keys', asy
 
   // Cross-origin blocked before Redis.
   const before = redisBodies.length;
-  const xorigin = await handler(post('/api/wish', JSON.stringify({ scene: 'monsoon', wish: 'grandmother?' }), { origin: 'https://evil.example' }));
+  const xorigin = await handler(post('/api/wish', JSON.stringify({ scene: firstStory, wish: `${preparedWish} — from another origin` }), { origin: 'https://evil.example' }));
   assert.equal(xorigin.status, 403);
   assert.equal(redisBodies.length, before);
 });

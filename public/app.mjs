@@ -5,7 +5,8 @@ import { makeThreadBar } from './thread-bar.mjs';
 import { pill } from './pill.mjs';
 import { clamp } from './maths.mjs';
 import { PACE, keepPitch, passageAt, rateAt, skipAt } from './pace.mjs';
-import { SCENES } from './scenes.mjs';
+let SCENES = {};
+let storyOrder = [];
 import { askForPlan, naturalPlan, withMarks } from './plan.mjs';
 import { makeMine } from './mine.mjs';
 
@@ -29,14 +30,21 @@ const say = (selector, text) => {
 };
 
 // The plans for the two wishes on each card; asked for again if they did not arrive.
-let prepared = null;
-const loadPlans = async () => {
-  prepared ??= await fetch('./assets/plans.json')
-    .then((r) => (r.ok ? r.json() : null))
-    .catch(() => null);
-  return prepared;
-};
-let scene = 'monsoon';
+/** The generated index holds all story metadata and both plans per story. */
+let cataloguePromise = null;
+function loadCatalogue() {
+  cataloguePromise ??= fetch('./stories/index.json')
+    .then(async (response) => {
+      if (!response.ok) throw new Error('Story catalogue did not load');
+      const index = await response.json();
+      SCENES = index.stories;
+      storyOrder = index.order;
+      populateShelf();
+      return index;
+    });
+  return cataloguePromise;
+}
+let scene = '';
 let recording = null; // {seconds, parts}
 let base = []; // the plan as Sarvam judged it
 let marks = {}; // what the listener said about passages
@@ -409,7 +417,7 @@ begin.onclick = async () => {
   if (chosen() !== 'custom') {
     const [name, wish] = SCENES[scene].wishes[Number(chosen())];
     const mine = ticket;
-    const plan = (await loadPlans())?.[scene].find((p) => p.wish === wish)?.parts;
+      const plan = (await loadCatalogue()).stories[scene].plans.find((p) => p.wish === wish)?.parts;
     if (mine !== ticket) return undefined;
     if (!plan) return problem('The plan for this wish did not load. Check your connection and try again.');
     return listen(plan, 'prepared', `Listening for ${name.replace(/^The /, 'the ').replace(/^(What|How) /, (w) => w.toLowerCase())}`);
@@ -562,6 +570,7 @@ async function hear(blob) {
 /** The book for your own material wears a plain cloth cover. */
 function cover(title) {
   document.body.dataset.scene = 'own';
+  $('#cover-art').src = './cover-own.svg';
   for (const [selector, text] of [['#tagChapter', 'Your own'], ['#booktitle', title], ['#titleEn', ''], ['#author', 'No file or text saved by All Ears'], ['#tagChapterIn', 'Your own'], ['#titleIn', title], ['#authorIn', '']]) say(selector, text);
   say('#duration', '');
   $('.about .meta').hidden = true;
@@ -633,7 +642,7 @@ const bringScreen = makeMine({
   mic: (button, input, status) => makeMic(button, input, status),
 });
 
-// ---------- the six recordings ----------
+// ---------- the story packs ----------
 
 async function open(key) {
   resetOwnWish();
@@ -649,10 +658,12 @@ async function open(key) {
   passages = [];
   const info = SCENES[key];
   document.body.dataset.scene = key;
+  $('#cover-art').src = SCENES[key].cover;
   document.title = `${info.title} · All Ears`;
+  const other = info.titleEn && info.titleEn !== info.title ? info.titleEn : ''; // an English title is not said twice
   say('#tagChapter', info.chapter);
   say('#booktitle', info.title);
-  say('#titleEn', info.titleEn ?? '');
+  say('#titleEn', other);
   say('#author', info.author);
   say('#langMeta', info.meta ?? '');
   say('.scene', info.heading);
@@ -661,14 +672,15 @@ async function open(key) {
   $('#seek').setAttribute('aria-label', `Position in the ${info.noun}`);
   say('#tagChapterIn', info.chapter);
   say('#titleIn', info.title);
-  say('#authorIn', info.titleEn ?? info.author);
-  say('footer', 'The voices are synthetic, made with Sarvam Bulbul. Original nostalgic stories from across India.');
+  say('#authorIn', other || info.author);
+  say('footer', 'The voices are synthetic, made with Sarvam Bulbul. Tales India grew up with, retold in our own words.');
   $$('.others button').forEach((b) => (b.disabled = b.dataset.scene === key));
   $$('#ask fieldset label')
     .slice(0, 2)
     .forEach((label, i) => {
       say(label.querySelector('strong'), info.wishes[i][0]);
-      say(label.querySelector('small'), info.wishes[i][2] ?? info.wishes[i][1]);
+      const [shown, asked, english] = info.wishes[i];
+      say(label.querySelector('small'), english && english !== shown ? english : asked);
     });
   $('[name=wish][value="0"]').checked = true;
   $('#own-wish').hidden = true;
@@ -679,7 +691,7 @@ async function open(key) {
   show('ask');
   const source = recordingSource(key);
   try {
-    const [response, url] = await Promise.all([fetch(`./assets/${key}.json`), source]);
+    const [response, url] = await Promise.all([fetch(`./stories/${key}/text.json`), source]);
     if (!response.ok) throw new Error('missing');
     const loaded = await response.json();
     if (mine !== opening) return;
@@ -694,29 +706,45 @@ async function open(key) {
   }
 }
 
-$$('.others button').forEach((b) => {
-  const info = SCENES[b.dataset.scene];
-  const label = b.lastChild;
-  label.textContent = info.title;
-  if (info.titleEn) {
-    const en = document.createElement('em');
-    en.textContent = info.titleEn;
-    label.append(en);
+function populateShelf() {
+  const holder = $('.others');
+  if (holder.children.length === storyOrder.length) return;
+  holder.replaceChildren();
+  for (const key of storyOrder) {
+    const info = SCENES[key];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.scene = key;
+    const mini = document.createElement('i');
+    mini.className = 'mini';
+    mini.ariaHidden = 'true';
+    const image = $('#cover-art').cloneNode();
+    image.id = '';
+    image.src = info.cover;
+    mini.append(image);
+    const label = document.createElement('span');
+    label.textContent = info.title;
+    if (info.titleEn && info.titleEn !== info.title) {
+      const en = document.createElement('em');
+      en.textContent = info.titleEn;
+      label.append(en);
+    }
+    button.append(mini, label);
+    button.onclick = async () => {
+      await open(key);
+      scrollTo({ top: 0 });
+      $('[name=wish]:checked').focus({ preventScroll: true });
+    };
+    holder.append(button);
   }
-  const small = $(`.cover-art[data-for=${b.dataset.scene}]`).cloneNode(true);
-  small.removeAttribute('class');
-  b.firstChild.append(small);
-  b.onclick = async () => {
-    await open(b.dataset.scene);
-    scrollTo({ top: 0 });
-    $('[name=wish]:checked').focus({ preventScroll: true });
-  };
-});
+}
+
 new ResizeObserver(() => {
   paint();
 }).observe($('#track'));
 lessMotion.addEventListener('change', paint);
 
-theme(deviceTheme.matches ? 'dark' : 'light');
-loadPlans();
-await open('monsoon');
+  populateShelf();
+  theme(deviceTheme.matches ? 'dark' : 'light');
+  await loadCatalogue();
+  await open(storyOrder[0]);

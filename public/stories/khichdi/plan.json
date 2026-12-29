@@ -1,0 +1,72 @@
+[
+ {
+  "wish": "What happened to the poor man in the cold pond?",
+  "parts": [
+   {
+    "id": "B01",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "B02",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "B03",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "B04",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "B05",
+    "basis": "lead-in",
+    "decision": "unsure"
+   },
+   {
+    "id": "B06",
+    "basis": "keep",
+    "decision": "keep"
+   }
+  ]
+ },
+ {
+  "wish": "What was Birbal really doing with his khichdi?",
+  "parts": [
+   {
+    "id": "B01",
+    "basis": "doubt",
+    "decision": "unsure"
+   },
+   {
+    "id": "B02",
+    "basis": "doubt",
+    "decision": "unsure"
+   },
+   {
+    "id": "B03",
+    "basis": "lead-in",
+    "decision": "unsure"
+   },
+   {
+    "id": "B04",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "B05",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "B06",
+    "basis": "keep",
+    "decision": "keep"
+   }
+  ]
+ }
+]

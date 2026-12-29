@@ -5,10 +5,16 @@
   "description": "Recordings change pace around your wish. Texts and pages play chosen passages first.",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node server/node.mjs",
     "test": "node --test",
-    "recordings": "node tools/make-recordings.mjs"
+    "preview": "PORT=${PORT:-3000} node server/node.mjs",
+    "stories": "node scripts/stories.mjs --write",
+    "check:stories": "node scripts/stories.mjs",
+    "recordings": "node scripts/record-passages.mjs",
+    "posttest": "node scripts/stories.mjs"
   }
 }

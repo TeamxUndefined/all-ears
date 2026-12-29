@@ -1,26 +1,11 @@
-// Makes all six story recordings with Sarvam Bulbul v4 Flash.
-// Every run makes paid calls. The key is read from SARVAM_API_KEY and never printed.
-import { readFile, writeFile } from 'node:fs/promises';
+// Makes every discovered story pack with Sarvam Bulbul v4 Flash; every run makes paid calls.
+// Key is read from SARVAM_API_KEY and never printed.
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { VOICES } from '../public/voices.mjs';
 
 const RATE = 24000;
 const PAUSE = 0.65;
-const LANGUAGES = {
-  monsoon: 'hi-IN',
-  kites: 'gu-IN',
-  sunday: 'ta-IN',
-  letter: 'bn-IN',
-  terrace: 'mr-IN',
-  train: 'mixed',
-};
-const VOICES = {
-  'hi-IN': 'roopa_hi_narration',
-  'gu-IN': 'pooja_gu_conversational',
-  'ta-IN': 'meenakshi_ta_narration',
-  'bn-IN': 'roopa_bn_conversational',
-  'mr-IN': 'neha_mr_narration',
-  'en-IN': 'simran_en_narration',
-};
 const silence = (seconds) => Buffer.alloc(2 * Math.round(RATE * seconds));
 
 function detectLanguage(sentence, fallback) {
@@ -41,7 +26,7 @@ function detectLanguage(sentence, fallback) {
   return scores[0][0];
 }
 
-/** One stretch per language; the night train moves through all six. */
+/** Each stretch of a mixed-language recording is voiced in the matching script. */
 export function stretches(text, storyLanguage = 'mixed') {
   if (storyLanguage !== 'mixed') return [{ language: storyLanguage, text }];
   const out = [];
@@ -115,7 +100,9 @@ export function wavFile(data) {
 }
 
 export async function record(name, scene, key, fetchImpl = fetch) {
-  if (!Object.hasOwn(LANGUAGES, name)) throw new Error(`Unknown story: ${name}`);
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new Error(`Unknown story: ${name}`);
+  const meta = JSON.parse(await readFile(new URL(`../public/stories/${name}/meta.json`, import.meta.url), 'utf8'));
+  const language = meta.language ?? 'mixed';
   const sound = [];
   let length = 0;
   const add = (bytes) => {
@@ -126,15 +113,15 @@ export async function record(name, scene, key, fetchImpl = fetch) {
   const parts = [];
   for (const part of scene.parts) {
     const start = seconds();
-    for (const [i, { language, text }] of stretches(part.text, LANGUAGES[name]).entries()) {
+    for (const [i, { language: spoken, text }] of stretches(part.text, language).entries()) {
       const response = await fetchImpl('https://api.sarvam.ai/text-to-speech', {
         method: 'POST',
         headers: { 'api-subscription-key': key, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text,
-          language_code: language,
-          speaker: VOICES[language],
-          pace: 0.92,
+          language_code: spoken,
+          speaker: meta.voice ?? VOICES[spoken],
+          pace: meta.pace ?? 0.92,
           model: 'bulbul:v4-flash',
           speech_sample_rate: RATE,
           output_audio_codec: 'wav',
@@ -155,11 +142,11 @@ export async function record(name, scene, key, fetchImpl = fetch) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const key = process.env.SARVAM_API_KEY?.trim();
   if (!key) throw new Error('Set SARVAM_API_KEY first.');
-  for (const name of Object.keys(LANGUAGES)) {
-    const file = new URL(`../public/assets/${name}`, import.meta.url);
-    const made = await record(name, JSON.parse(await readFile(new URL(file + '.json'))), key);
-    await writeFile(new URL(file + '.wav'), made.wav);
-    await writeFile(new URL(file + '.json'), JSON.stringify(made.scene, null, 1) + '\n');
-    console.log(`${name}: ${made.scene.parts.length} passages, ${Math.round(made.scene.seconds)} seconds`);
+  for (const folder of (await readdir(new URL('../public/stories/', import.meta.url), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()) {
+    const base = new URL(`../public/stories/${folder}/`, import.meta.url);
+    const made = await record(folder, JSON.parse(await readFile(new URL('text.json', base), 'utf8')), key);
+    await writeFile(new URL('recording.wav', base), made.wav);
+    await writeFile(new URL('text.json', base), JSON.stringify(made.scene, null, 1) + '\n');
+    console.log(`${folder}: ${made.scene.parts.length} passages, ${Math.round(made.scene.seconds)} seconds`);
   }
 }

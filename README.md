@@ -2,15 +2,15 @@
 
 **Say what matters. Recordings play those passages at natural speed and the rest up to 1.4× by default. With text or pages, hear chosen passages first and tap any others.**
 
-![Paused All Ears player showing a Gujarati passage from the night train at natural speed](docs/wide.png)
+![Paused All Ears player with Birbal’s khichdi in Hindi](docs/wide.png)
 
-All Ears keeps the original words instead of replacing them with a summary. Six short, original stories show how it works: Hindi rain in a lane, Gujarati kites, a Tamil Sunday, a Bengali letter, a Marathi summer terrace, and a night train told in those five languages plus English.
+All Ears keeps the original words instead of replacing them with a summary. Retell favourite childhood tales: **Birbal’s khichdi** in Hindi, **the tortoise who couldn’t stop talking** in Gujarati, Marathi, Tamil and Bengali, and **The Boy Who Lost His Ball** in English, a new story of my own.
 
 ## Try it in one minute
 
 1. Open **LIVE_LINK** or watch **FILM_LINK**.
-2. On **पहली बारिश**, leave the first prepared wish selected and press **Listen to the story**. Chosen passages stay at natural speed while other passages can ease up to 1.4× by default. Doubt, lead-ins, and browsers without pitch preservation stay at natural speed.
-3. Go back and choose **रात की गाड़ी** on the shelf. Try its prepared wish about tea and shared food.
+2. Keep the first story opened by the app and one of its two prepared wishes, then press **Listen to the story**. Chosen passages stay at natural speed while other passages can ease up to 1.4× by default. Doubt, lead-ins, and browsers without pitch preservation stay at natural speed.
+3. Choose another story on the shelf. Try either prepared wish and notice how the choices change.
 4. While listening, use **This mattered** or **Not for me** to change the plan in that page. Use the speed control or choose **Skipped** under **How the rest plays**.
 
 The prepared wishes use checked-in plans; they do not make live model calls.
@@ -33,14 +33,27 @@ SARVAM_API_KEY=your-key npm start
 Run the local checks separately:
 
 ```sh
+npm run check:stories
 npm test
 ```
+
+## Add a story
+
+Give it one lowercase, URL-safe folder under `public/stories/` with:
+
+- `meta.json`: title, heading, language and two prepared wishes
+- `text.json`: numbered passages with ordered start and end times
+- `plan.json`: one prepared decision per passage for each wish
+- `cover.svg`: its book illustration
+- `recording.m4a` or `recording.wav`: one recording within 50 ms of the passage timeline
+
+Run `npm run stories` to validate every folder and regenerate the shared index and server catalogue, then `npm run check:stories` to validate again without changing them. No application or API code changes are needed for another pack. The deployed index contains titles, paths, passage data and plans, not bundled recording bytes.
 
 ## How it works
 
 For a custom wish about a sample, the server sends two differently worded reading requests to Sarvam 105B and one presence request to Sarvam Prism at the same time. Plain rules then make the playback plan: a recording passage plays faster only when both readings agree it is not needed; doubt and the lead-in to a wanted passage stay at natural speed. The faster target is 1.4× by default, not a constant speed; you can change it or choose to skip passages instead.
 
-The two wishes on each story card use checked-in plans made earlier. The six story texts and passage times are also checked in. `npm run recordings` reads those texts, asks Bulbul v4 Flash for each language stretch, and writes new audio and passage times.
+The two wishes on each story card use checked-in plans made earlier. The story texts and passage times are also checked in. `npm run recordings` discovers those packs, asks Bulbul v4 Flash for each language stretch, and writes new audio and passage times.
 
 For your own material, the app accepts pasted text or transcripts, PDFs, page photos, and audio. Document AI reads pages, Saaras v4 transcribes audio and spoken wishes, and the same two-readings-plus-presence step chooses passages.
 
@@ -55,7 +68,7 @@ The playback rules and speed curves are in [public/decide.mjs](public/decide.mjs
 - One input can contain at most 20,000 letters, 10 pages, a 4 MB PDF, or 20 minutes of audio.
 - The server's paid routes check usage and spending allowances before calling Sarvam.
 - Selection is passage-level; a passage can contain several sentences or part of one long sentence.
-- Generated sample audio is not committed. Each recordings run makes new paid calls and rewrites the six audio files and their timing data.
+- Generated sample audio is not committed. Each recordings run makes new paid calls and rewrites the six current audio files and their timing data.
 - A live wish can return no plan or a clarification request; **Listen at natural speed** is then offered for a sample or recording. Feedback buttons can overrule passages.
 - The automated tests use fake Sarvam responses. They do not measure recognition or transcription accuracy with a live account. Eleven output-language options are available; only the six checked-in story languages were tested as complete sample journeys.
 

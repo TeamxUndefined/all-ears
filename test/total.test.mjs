@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from '../server/node.mjs';
+import { firstStory, preparedWish } from '../tools/test-stories.mjs';
 
 /** Starts the local server on the cap, with a Sarvam that always says no words; returns what each call got. */
 async function preview(env, use) {
@@ -16,7 +17,7 @@ async function preview(env, use) {
     (await fetch(site + path, { method: 'POST', body, headers: { origin: site, 'content-type': type } })).status;
   try {
     return await use({
-      wish: () => send('/api/wish', JSON.stringify({ scene: 'monsoon', wish: 'grandmother' })),
+      wish: () => send('/api/wish', JSON.stringify({ scene: firstStory, wish: preparedWish })),
       voice: () => send('/api/voice', 'some sound', 'audio/webm'),
       translate: () => send('/api/translate', JSON.stringify({ text: 'hello', from: 'en-IN', to: 'hi-IN' })),
       left: async () => (await (await fetch(site + '/api/limits')).json()).left,

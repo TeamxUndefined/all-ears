@@ -4,17 +4,12 @@ Copyright 2026 jayptl-me
 This product is licensed under the Apache License, Version 2.0.
 See LICENSE for the full license text.
 
-The six stories represented by public/assets/monsoon.json, kites.json,
-sunday.json, letter.json, terrace.json and train.json are original works.
-Their titles and prepared listening wishes are in public/scenes.mjs and
-public/assets/plans.json. The sample recordings are synthetic speech made
-with Sarvam Bulbul v4 Flash by tools/make-recordings.mjs. Generated audio
-files are excluded from this repository.
+The stories are old folk tales retold in my own words, with one new English story. Voices are made with Sarvam Bulbul. Every story owns a folder in `public/stories/` containing its text, metadata, planned wishes, cover and recording. Sample recordings are generated with Bulbul v4 Flash by `scripts/record-passages.mjs`.
 
 The pictures in docs/ are screenshots of this app: docs/wide.png shows the
-night train player in light mode, docs/desktop.png shows the same player in
-dark mode, and docs/phone.png shows the monsoon player in light mode on a
-phone-sized screen.
+paused Birbal’s khichdi player in light mode, docs/desktop.png shows that
+Hindi player in dark mode, and docs/phone.png shows it in light mode on a
+phone-sized Chromium viewport. These are frames of the actual page, not designs.
 
 Third-party fonts included under public/fonts/ are licensed under the
 SIL Open Font License 1.1:

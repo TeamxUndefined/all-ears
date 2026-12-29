@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { recordingSource } from '../public/recording.mjs';
+import { firstStory } from '../tools/test-stories.mjs';
 
 test('the player takes M4A when available and WAV otherwise', async () => {
   const log = [];
@@ -8,23 +9,23 @@ test('the player takes M4A when available and WAV otherwise', async () => {
     log.push(url);
     return Promise.resolve(Response.json({ source: type }));
   };
-  assert.equal(await recordingSource('train', (url) => respond(url, 'm4a')), './assets/train.m4a');
-  assert.equal(await recordingSource('train', (url, init) => {
+  assert.equal(await recordingSource(firstStory, (url) => respond(url, 'm4a')), `./stories/${firstStory}/recording.m4a`);
+  assert.equal(await recordingSource(firstStory, (url, init) => {
     assert.equal(init.cache, 'no-store');
     return respond(url, 'm4a');
-  }), './assets/train.m4a');
-  assert.equal(await recordingSource('train', (url) => respond(url, 'wav')), './assets/train.wav');
-  assert.equal(await recordingSource('train', (url) => respond(url, null)), null);
-  assert.equal(await recordingSource('train', (url) => respond(url, '../../secret')), null);
-  assert.equal(await recordingSource('train', async () => { throw new TypeError('offline'); }), null);
-  assert.deepEqual(log.slice(0, 3), ['./api/recording?name=train', './api/recording?name=train', './api/recording?name=train']);
-  assert.ok(log.every((url) => url === './api/recording?name=train'));
+  }), `./stories/${firstStory}/recording.m4a`);
+  assert.equal(await recordingSource(firstStory, (url) => respond(url, 'wav')), `./stories/${firstStory}/recording.wav`);
+  assert.equal(await recordingSource(firstStory, (url) => respond(url, null)), null);
+  assert.equal(await recordingSource(firstStory, (url) => respond(url, '../../secret')), null);
+  assert.equal(await recordingSource(firstStory, async () => { throw new TypeError('offline'); }), null);
+  assert.deepEqual(log.slice(0, 3), [`./api/recording?name=${firstStory}`, `./api/recording?name=${firstStory}`, `./api/recording?name=${firstStory}`]);
+  assert.ok(log.every((url) => url === `./api/recording?name=${firstStory}`));
 });
 
 test('the clean source endpoint reports type without a key or paid call', async () => {
   const { handleApi } = await import('../server/api.mjs');
   const calls = [];
-  const answer = await handleApi(new Request('https://all-ears.example/api/recording?name=train'), {
+  const answer = await handleApi(new Request(`https://all-ears.example/api/recording?name=${firstStory}`), {
     recording: async (name) => {
       calls.push(name);
       return 'wav';
@@ -38,7 +39,7 @@ test('the clean source endpoint reports type without a key or paid call', async 
     },
   });
   assert.deepEqual(await absent.json(), { source: null });
-  assert.deepEqual(calls, ['train']);
+  assert.deepEqual(calls, [firstStory]);
 });
 
 test('a ranged server serves both audio types and WAV fallback without hiding a missing file', async () => {
