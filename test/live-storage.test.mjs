@@ -17,7 +17,7 @@ const configure = (store, env = {}) => createVercelHandler({
 });
 const limits = handler => handler(new Request(`${SITE}/api/limits`)).then(r => r.json());
 
-test('local startup and real recordings use the same story-folder lookup', async (t) => {
+test('local startup and real recordings use the same story-folder lookup', { skip: recordingExtension('khichdi') ? false : 'needs the recordings: npm run recordings' }, async (t) => {
   const index = JSON.parse(await readFile(new URL('../public/stories/index.json', import.meta.url), 'utf8'));
   for (const id of index.order) assert.equal(recordingExtension(id), 'm4a');
   assert.equal(recordingExtension('not-a-story'), null);

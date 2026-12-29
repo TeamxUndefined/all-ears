@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
@@ -61,6 +62,7 @@ test('an incomplete story is rejected with its exact defect', async (t) => {
   await assert.rejects(inspectStory(new URL('not-in-a-code-list/', root), { probe: async () => 1.26 }), /plan\.json is missing/);
 });
 
-test('a wrong passage time or recording length cannot be published', async () => {
+const recorded = existsSync(new URL('../public/stories/khichdi/recording.m4a', import.meta.url)) || existsSync(new URL('../public/stories/khichdi/recording.wav', import.meta.url));
+test('a wrong passage time or recording length cannot be published', { skip: recorded ? false : 'needs the recordings: npm run recordings' }, async () => {
   await assert.rejects(storyIndex({ root: new URL('../public/stories/', import.meta.url), probe: async () => 123456 }), /does not match .* within 50 ms/);
 });
