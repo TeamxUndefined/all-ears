@@ -5,3 +5,6 @@
 .fb{display:flex;align-items:center;gap:18px;font-size:40px;font-weight:700;letter-spacing:-.02em;margin-bottom:46px;opacity:0}.fb svg{width:60px;height:60px}
 #fcur{position:fixed;left:0;top:0;z-index:9500;pointer-events:none;opacity:0;filter:drop-shadow(0 3px 5px #17384455)}
 html{background:radial-gradient(120% 120% at 20% 10%,#f6fafb,#e6eff2 72%) fixed}
+
+/* The picture is taken a little enlarged; no scrollbar belongs in it. */
+html { scrollbar-width: none; overflow: clip auto; }
