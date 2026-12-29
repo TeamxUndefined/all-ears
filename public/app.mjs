@@ -538,7 +538,7 @@ recordButton.onclick = async () => {
       say(
         wishStatus,
         answer.status === 'budget'
-          ? 'Today’s spoken wishes are used up. Please type your wish.'
+          ? 'Spoken wishes are used up here. Please type your wish.'
           : 'I could not make out the words. Try again, or type your wish.',
       );
   };
