@@ -8,7 +8,7 @@ All Ears keeps the original words instead of replacing them with a summary. Rete
 
 ## Try it in one minute
 
-1. Open **LIVE_LINK** or watch **FILM_LINK**.
+1. Open the app: start it on your machine as shown below.
 2. Keep the first story opened by the app and one of its two prepared wishes, then press **Listen to the story**. Chosen passages stay at natural speed while other passages can ease up to 1.4× by default. Doubt stays natural, and the voice settles to 1.0× before a wanted passage’s first word.
 3. Choose another story on the shelf. Try either prepared wish and notice how the choices change.
 4. While listening, use **This mattered** or **Not for me** to change the plan in that page. Use the speed control or choose **Skipped** under **How the rest plays**.
@@ -69,6 +69,15 @@ With text or pages, Bulbul v4 Flash voices the chosen and uncertain passages fir
 For text and pages, Mayura or Sarvam Translate runs whenever the input and speech languages differ. That can be because you choose another language. Under **As it is**, Urdu and Nepali still move to Hindi, and other source languages without a supported voice move to English.
 
 The playback rules and speed curves are in [public/decide.mjs](public/decide.mjs) and [public/pace.mjs](public/pace.mjs). The server routes are in [server/api.mjs](server/api.mjs) and [server/own.mjs](server/own.mjs).
+
+## Put it on Vercel
+
+Every push to `main` runs the tests on GitHub and builds the live version on Vercel; other branches get a preview without a key.
+
+1. Import your copy of this repository in Vercel. `vercel.json` already names the install step, the build step and the region.
+2. Create a **private** Blob store and connect it to the project. It holds the recordings and one small file, `budget.json`, with the sum spent so far.
+3. Upload each recording as `recordings/<story>.m4a` to that store. The build fetches them; they are not in this repository, because Sarvam does not allow passing them on as loose files.
+4. Add `SARVAM_API_KEY` for Production only, marked as sensitive. `TOTAL_PAISE` changes the total allowed for the whole life of the link; without it the limit is 40000 paise (₹400). When it is used up, or cannot be read, paid calls stop and the six stories still play.
 
 ## Made with Sarvam, and how to check it
 

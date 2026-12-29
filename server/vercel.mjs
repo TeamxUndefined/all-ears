@@ -62,7 +62,7 @@ export function createVercelHandler({ key = '', budget = null, blobToken = '', f
       } catch (error) {
         if (error instanceof BlobPreconditionFailedError) {
           // Read again; another function changed this file first. Never reuse the old total.
-          if (attempt < ATTEMPTS - 1) await sleep(5 + Math.floor(random() * 16));
+          if (attempt < ATTEMPTS - 1) await sleep(40 + Math.floor(random() * 220));
           continue;
         }
         if (!before.etag) {
