@@ -9,6 +9,7 @@ let SCENES = {};
 let storyOrder = [];
 import { askForPlan, naturalPlan, withMarks } from './plan.mjs';
 import { makeMine } from './mine.mjs';
+import { connectBackNavigation } from './navigation.mjs';
 
 const SOURCES = { prepared: 'Sarvam chose the passages for this wish earlier.', live: 'Sarvam chose the passages for your wish just now.' };
 
@@ -368,6 +369,7 @@ function listen(plan, from, badge) {
   media.playbackRate = 1;
   applyPlan();
   show('player');
+  navigation.enteredPlayer();
   $('#toggle').focus({ preventScroll: true });
   scrollTo({ top: 0 });
   return play();
@@ -442,15 +444,7 @@ begin.onclick = async () => {
   return undefined;
 };
 $('#plain-own').onclick = () => listen(naturalPlan(recording.parts), '', 'Listening at natural speed');
-$('#back').onclick = () => {
-  media.pause();
-  if (own) {
-    bringScreen.open();
-    return $('#own-text').focus();
-  }
-  show('ask');
-  return $('[name=wish]:checked').focus();
-};
+$('#back').onclick = () => navigation.back();
 
 // ---------- saying a wish ----------
 
@@ -641,6 +635,24 @@ const bringScreen = makeMine({
   },
   sample: () => open(scene).then(() => $('[name=wish]:checked').focus({ preventScroll: true })),
   mic: (button, input, status) => makeMic(button, input, status),
+});
+
+const navigation = connectBackNavigation({
+  history,
+  listen: (event, callback) => window.addEventListener(event, callback),
+  onBack() {
+    media.pause();
+    if (own) {
+      bringScreen.open();
+      return $('#own-text').focus();
+    }
+    show('ask');
+    return $('[name=wish]:checked').focus();
+  },
+  onForward() {
+    show('player');
+    return $('#toggle').focus({ preventScroll: true });
+  },
 });
 
 // ---------- the story packs ----------
