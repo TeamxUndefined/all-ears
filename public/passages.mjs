@@ -12,6 +12,7 @@ export const LIMITS_INPUT = {
 };
 export const MAX_PASSAGE_CHARS = 900; // under the 1000 letters one translation call takes
 const MIN_WORDS = 40;
+const MIN_SPOKEN = 3; // speech changes subject quickly, and its pace can follow each sentence
 const MAX_WORDS = 90;
 // Prism's presence chance below this means the material does not speak about the wish.
 const FOUND = 0.3;
@@ -38,7 +39,7 @@ function fit(text) {
 }
 
 /** units: [{text, page?, start?, end?, stop?}]; `stop` says a passage may end after it. */
-function pack(units) {
+function pack(units, fewest = MIN_WORDS) {
   const out = [];
   let now = null;
   for (const unit of units) {
@@ -48,7 +49,7 @@ function pack(units) {
       now = null;
     }
     now = now ? { ...now, text: joined, end: unit.end, stop: unit.stop } : { ...unit };
-    if (now.stop && wordsIn(now.text) >= MIN_WORDS) {
+    if (now.stop && wordsIn(now.text) >= fewest) {
       out.push(now);
       now = null;
     }
@@ -165,6 +166,7 @@ export function fromWords(words) {
       end: w.end,
       stop: ENDS.test(w.text) || (words[i + 1]?.start ?? Infinity) - w.end > 0.8,
     })),
+    MIN_SPOKEN,
   );
 }
 
