@@ -4,7 +4,7 @@ import { makeLeafTurn, makePresentationClock } from './leaf-turn.mjs';
 import { makeThreadBar } from './thread-bar.mjs';
 import { pill } from './pill.mjs';
 import { clamp } from './maths.mjs';
-import { PACE, keepPitch, passageAt, rateAt, skipAt } from './pace.mjs';
+import { PACE, keepPitch, naturalness, passageAt, rateAt, skipAt } from './pace.mjs';
 let SCENES = {};
 let storyOrder = [];
 import { askForPlan, naturalPlan, withMarks } from './plan.mjs';
@@ -111,7 +111,7 @@ function applyPlan() {
       const fresh = !media.paused && !opened.some((o) => o.start < now && now < o.end) && p.start < now && now < p.end;
       return { start: fresh ? now + 0.25 : p.start, end: p.end };
     });
-  seek.shape({ max: recording.seconds, open: passages.filter((p) => p.decision === 'keep').map((p) => [p.start, p.end]) });
+  seek.shape({ max: recording.seconds, open: passages.filter((p) => p.decision !== 'rest').map((p) => [p.start, p.end]) });
   paint();
 }
 
@@ -206,7 +206,8 @@ export function drawBookAt(sourceSeconds) {
   if (!passages.length || document.body.dataset.view !== 'player' || !Number.isFinite(sourceSeconds)) return;
   const p = passages.findLast(x => x.start <= sourceSeconds) ?? passages[0];
   showPassageWords(p);
-  stage.draw(sourceSeconds, opened, lessMotion.matches);
+  const paced = samePitch && !replay && mode === 'faster';
+  stage.draw(sourceSeconds, opened, lessMotion.matches, paced ? naturalness(passages, sourceSeconds, faster) : null);
   leafTurn.draw(sourceSeconds, passages, {
     fast: samePitch && !replay && mode === 'faster',
     reduced: lessMotion.matches,

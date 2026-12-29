@@ -4,7 +4,7 @@ Copyright 2026 jayptl-me
 This product is licensed under the Apache License, Version 2.0.
 See LICENSE for the full license text.
 
-The stories are old folk tales retold in my own words, with one new English story. Voices are made with Sarvam Bulbul. Every story owns a folder in `public/stories/` containing its text, metadata, planned wishes, cover and recording. Sample recordings are generated with Bulbul v4 Flash by `scripts/record-passages.mjs`.
+The stories are old folk tales retold in my own words, with one new English story. The Gujarati tortoise tale’s prepared wishes and passage plans are reused in the Marathi, Tamil and Bengali tellings of that same story, sentence by sentence. Voices are made with Sarvam Bulbul. Every story owns a folder in `public/stories/` containing its text, metadata, planned wishes, cover and recording. Sample recordings are generated with Bulbul v4 Flash by `scripts/record-passages.mjs`.
 
 The pictures in docs/ are screenshots of this app: docs/wide.png shows the
 paused Birbal’s khichdi player in light mode, docs/desktop.png shows that

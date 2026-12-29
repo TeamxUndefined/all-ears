@@ -134,6 +134,8 @@ export function makeThreadBar(root, options) {
         to = profile(w);
         since = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : performance.now();
         seen = '';
+      } else {
+        known = ''; // out of sight: drawn afresh when it is seen again
       }
       show();
     },

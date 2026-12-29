@@ -1,21 +1,21 @@
 [
  {
-  "wish": "How did the tortoise get into the air?",
+  "wish": "Only the moments when the tortoise himself speaks",
   "parts": [
    {
     "id": "L01",
-    "basis": "lead-in",
+    "basis": "doubt",
     "decision": "unsure"
    },
    {
     "id": "L02",
-    "basis": "keep",
-    "decision": "keep"
+    "basis": "rest",
+    "decision": "rest"
    },
    {
     "id": "L03",
-    "basis": "keep",
-    "decision": "keep"
+    "basis": "rest",
+    "decision": "rest"
    },
    {
     "id": "L04",
@@ -31,31 +31,46 @@
     "id": "L06",
     "basis": "rest",
     "decision": "rest"
+   },
+   {
+    "id": "L07",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "L08",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "L09",
+    "basis": "keep",
+    "decision": "keep"
    }
   ]
  },
  {
-  "wish": "What happened because he could not stay quiet?",
+  "wish": "How did the tortoise get into the air?",
   "parts": [
    {
     "id": "L01",
-    "basis": "rest",
-    "decision": "rest"
+    "basis": "doubt",
+    "decision": "unsure"
    },
    {
     "id": "L02",
-    "basis": "rest",
-    "decision": "rest"
+    "basis": "keep",
+    "decision": "keep"
    },
    {
     "id": "L03",
-    "basis": "rest",
-    "decision": "rest"
+    "basis": "keep",
+    "decision": "keep"
    },
    {
     "id": "L04",
-    "basis": "lead-in",
-    "decision": "unsure"
+    "basis": "keep",
+    "decision": "keep"
    },
    {
     "id": "L05",
@@ -64,8 +79,23 @@
    },
    {
     "id": "L06",
-    "basis": "doubt",
-    "decision": "unsure"
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "L07",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "L08",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "L09",
+    "basis": "rest",
+    "decision": "rest"
    }
   ]
  }

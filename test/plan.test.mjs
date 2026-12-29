@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { decide, isVague } from '../public/decide.mjs';
 import { withMarks, askForPlan } from '../public/plan.mjs';
 import { firstStory } from '../tools/test-stories.mjs';
@@ -10,8 +11,9 @@ const decisions = (plan) => plan.parts.map((p) => p.decision);
 
 test('faster only where both readings agree that a passage does not matter', () => {
   const plan = decide(say('rest', 'rest', 'keep', 'rest'), say('rest', 'rest', 'keep', 'keep'), parts, 'the door');
-  assert.deepEqual(decisions(plan), ['rest', 'unsure', 'keep', 'unsure']);
-  assert.equal(plan.parts[1].basis, 'lead-in');
+  assert.deepEqual(decisions(plan), ['rest', 'rest', 'keep', 'unsure']);
+  assert.equal(plan.parts[1].basis, 'rest');
+  assert.ok(plan.parts.every((part) => part.basis !== 'lead-in'));
 });
 test('one missing reading means no plan at all', () => {
   assert.equal(decide(null, say('rest', 'rest', 'keep', 'rest'), parts, 'the door').status, 'unavailable');
@@ -23,7 +25,7 @@ test('nothing found, or nothing asked, never speeds anything up', () => {
 });
 test('when one reading misses the subject the other one counts, and faster still needs both', () => {
   const plan = decide(say('rest', 'rest', 'rest', 'rest'), say('rest', 'rest', 'keep', 'unsure'), parts, 'the door');
-  assert.deepEqual(decisions(plan), ['rest', 'unsure', 'keep', 'unsure']);
+  assert.deepEqual(decisions(plan), ['rest', 'rest', 'keep', 'unsure']);
 });
 test('marks: this mattered protects, not for me speeds up, but never what both readings chose', () => {
   const plan = [
@@ -44,6 +46,20 @@ test('marks: this mattered protects, not for me speeds up, but never what both r
     withMarks(plan, parts, { b: 'mattered' }).map((p) => p.decision),
     ['unsure', 'keep', 'unsure', 'keep'],
   );
+});
+
+test('every prepared wish has at least two distinct kept or natural passages', () => {
+  const index = JSON.parse(readFileSync(new URL('../public/stories/index.json', import.meta.url), 'utf8'));
+  for (const id of ['khichdi', 'kachbo', 'ball']) {
+    const scene = JSON.parse(readFileSync(new URL(`../public/stories/${id}/text.json`, import.meta.url), 'utf8'));
+    const positions = new Map(scene.parts.map((part) => [part.id, part.start]));
+    for (const plan of index.stories[id].plans) {
+      const naturalPassages = plan.parts.filter((part) => part.decision !== 'rest');
+      assert.ok(naturalPassages.every((part) => positions.has(part.id)), `${id}: every prepared decision exists in the recording`);
+      const distinctPositions = new Set(naturalPassages.map((part) => positions.get(part.id)));
+      assert.ok(distinctPositions.size >= 2, `${id}: ${plan.wish}`);
+    }
+  }
 });
 
 test('wish failures explain the next action without promising audio or denying a match', async () => {

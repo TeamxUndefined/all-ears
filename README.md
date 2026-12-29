@@ -9,7 +9,7 @@ All Ears keeps the original words instead of replacing them with a summary. Rete
 ## Try it in one minute
 
 1. Open **LIVE_LINK** or watch **FILM_LINK**.
-2. Keep the first story opened by the app and one of its two prepared wishes, then press **Listen to the story**. Chosen passages stay at natural speed while other passages can ease up to 1.4× by default. Doubt, lead-ins, and browsers without pitch preservation stay at natural speed.
+2. Keep the first story opened by the app and one of its two prepared wishes, then press **Listen to the story**. Chosen passages stay at natural speed while other passages can ease up to 1.4× by default. Doubt stays natural, and the voice settles to 1.0× before a wanted passage’s first word.
 3. Choose another story on the shelf. Try either prepared wish and notice how the choices change.
 4. While listening, use **This mattered** or **Not for me** to change the plan in that page. Use the speed control or choose **Skipped** under **How the rest plays**.
 
@@ -51,9 +51,9 @@ Run `npm run stories` to validate every folder and regenerate the shared index a
 
 ## How it works
 
-For a custom wish about a sample, the server sends two differently worded reading requests to Sarvam 105B and one presence request to Sarvam Prism at the same time. Plain rules then make the playback plan: a recording passage plays faster only when both readings agree it is not needed; doubt and the lead-in to a wanted passage stay at natural speed. The faster target is 1.4× by default, not a constant speed; you can change it or choose to skip passages instead.
+For a custom wish about a sample, the server sends two differently worded reading requests to Sarvam 105B and one presence request to Sarvam Prism at the same time. Plain rules then make the playback plan: a recording passage plays faster only when both readings agree it is not needed; doubt stays at natural speed. Unwanted passages can stay fast until close to the wanted one. The voice takes 0.8 seconds to ease up and 0.9 seconds to settle back to 1.0× by the wanted passage’s first word. The faster target is 1.4× by default, not a constant speed; you can change it or choose to skip passages instead.
 
-The two wishes on each story card use checked-in plans made earlier. The story texts and passage times are also checked in. `npm run recordings` discovers those packs, asks Bulbul v4 Flash for each language stretch, and writes new audio and passage times.
+The two wishes on each story card use checked-in plans made earlier. The story texts and passage times are also checked in, with 9 to 12 short passages cut at the voice’s own pauses. The Gujarati tortoise tale’s prepared wishes and passage plans are reused in the Marathi, Tamil and Bengali versions: the same story, sentence by sentence. `npm run recordings` discovers those packs, asks Bulbul v4 Flash for each language stretch, and writes new audio and passage times.
 
 For your own material, the app accepts pasted text or transcripts, PDFs, page photos, and audio. Document AI reads pages, Saaras v4 transcribes audio and spoken wishes, and the same two-readings-plus-presence step chooses passages.
 

@@ -1,61 +1,76 @@
 [
  {
-  "wish": "How did the tortoise get into the air?",
+  "wish": "Only the moments when the tortoise himself speaks",
   "parts": [
    {
     "id": "V01",
-    "basis": "lead-in",
+    "basis": "doubt",
     "decision": "unsure"
    },
    {
     "id": "V02",
-    "basis": "keep",
-    "decision": "keep"
+    "basis": "rest",
+    "decision": "rest"
    },
    {
     "id": "V03",
-    "basis": "keep",
-    "decision": "keep"
+    "basis": "rest",
+    "decision": "rest"
    },
    {
     "id": "V04",
-    "basis": "lead-in",
-    "decision": "unsure"
+    "basis": "rest",
+    "decision": "rest"
    },
    {
     "id": "V05",
-    "basis": "keep",
-    "decision": "keep"
+    "basis": "rest",
+    "decision": "rest"
    },
    {
     "id": "V06",
     "basis": "rest",
     "decision": "rest"
+   },
+   {
+    "id": "V07",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "V08",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "V09",
+    "basis": "keep",
+    "decision": "keep"
    }
   ]
  },
  {
-  "wish": "What happened because he could not stay quiet?",
+  "wish": "How did the tortoise get into the air?",
   "parts": [
    {
     "id": "V01",
-    "basis": "rest",
-    "decision": "rest"
+    "basis": "doubt",
+    "decision": "unsure"
    },
    {
     "id": "V02",
-    "basis": "rest",
-    "decision": "rest"
+    "basis": "keep",
+    "decision": "keep"
    },
    {
     "id": "V03",
-    "basis": "rest",
-    "decision": "rest"
+    "basis": "keep",
+    "decision": "keep"
    },
    {
     "id": "V04",
-    "basis": "lead-in",
-    "decision": "unsure"
+    "basis": "keep",
+    "decision": "keep"
    },
    {
     "id": "V05",
@@ -64,6 +79,21 @@
    },
    {
     "id": "V06",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "V07",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "V08",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "V09",
     "basis": "rest",
     "decision": "rest"
    }

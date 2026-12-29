@@ -1,4 +1,4 @@
-// The reading glass over the silk. Threads lie open while a passage is about your wish.
+// The reading glass over the silk. Threads lie open whenever the voice is at its natural speed.
 import { clamp } from './maths.mjs';
 import { drawGlass } from './glass.mjs';
 import { makeSilk, openUnderGlass } from './silk.mjs';
@@ -36,8 +36,8 @@ export function makeStage(track) {
   let place = [0, 0];
   let seen = '';
   return {
-    /** t in seconds of the recording */
-    draw(t, passages, still) {
+    /** t in seconds of the recording; natural: 0 fast to 1 natural speed, or nothing when nothing plays faster */
+    draw(t, passages, still, natural = null) {
       const box = track.getBoundingClientRect();
       if (!box.width) return;
       const dark = document.documentElement.dataset.theme === 'dark';
@@ -53,7 +53,7 @@ export function makeStage(track) {
         drawGlass(back, front, { w, h, x: place[0], y: place[1], r: RADIUS, dark, scale: scale * unit, reading: true });
         silk?.size(w, h, scale * unit);
       }
-      const open = openness(passages, t, still);
+      const open = natural === null ? openness(passages, t, still) : ease(natural);
       const flow = still ? 0 : t * SPEED;
       const now = `${flow.toFixed(2)},${open.toFixed(4)}`;
       if (now === seen) return;

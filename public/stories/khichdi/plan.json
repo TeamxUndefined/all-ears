@@ -1,21 +1,21 @@
 [
  {
-  "wish": "What happened to the poor man in the cold pond?",
+  "wish": "What did Emperor Akbar say?",
   "parts": [
    {
     "id": "B01",
-    "basis": "keep",
-    "decision": "keep"
+    "basis": "doubt",
+    "decision": "unsure"
    },
    {
     "id": "B02",
-    "basis": "keep",
-    "decision": "keep"
+    "basis": "rest",
+    "decision": "rest"
    },
    {
     "id": "B03",
-    "basis": "keep",
-    "decision": "keep"
+    "basis": "rest",
+    "decision": "rest"
    },
    {
     "id": "B04",
@@ -24,33 +24,63 @@
    },
    {
     "id": "B05",
-    "basis": "lead-in",
-    "decision": "unsure"
+    "basis": "rest",
+    "decision": "rest"
    },
    {
     "id": "B06",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "B07",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "B08",
+    "basis": "doubt",
+    "decision": "unsure"
+   },
+   {
+    "id": "B09",
+    "basis": "doubt",
+    "decision": "unsure"
+   },
+   {
+    "id": "B10",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "B11",
     "basis": "keep",
     "decision": "keep"
+   },
+   {
+    "id": "B12",
+    "basis": "doubt",
+    "decision": "unsure"
    }
   ]
  },
  {
-  "wish": "What was Birbal really doing with his khichdi?",
+  "wish": "What happened to the poor man?",
   "parts": [
    {
     "id": "B01",
-    "basis": "doubt",
-    "decision": "unsure"
+    "basis": "rest",
+    "decision": "rest"
    },
    {
     "id": "B02",
-    "basis": "doubt",
-    "decision": "unsure"
+    "basis": "keep",
+    "decision": "keep"
    },
    {
     "id": "B03",
-    "basis": "lead-in",
-    "decision": "unsure"
+    "basis": "rest",
+    "decision": "rest"
    },
    {
     "id": "B04",
@@ -59,11 +89,41 @@
    },
    {
     "id": "B05",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "B06",
     "basis": "keep",
     "decision": "keep"
    },
    {
-    "id": "B06",
+    "id": "B07",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "B08",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "B09",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "B10",
+    "basis": "rest",
+    "decision": "rest"
+   },
+   {
+    "id": "B11",
+    "basis": "keep",
+    "decision": "keep"
+   },
+   {
+    "id": "B12",
     "basis": "keep",
     "decision": "keep"
    }

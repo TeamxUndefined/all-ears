@@ -4,7 +4,6 @@ const REASONS = {
   keep: 'About your wish.',
   rest: 'Not about your wish.',
   doubt: 'This might matter to you.',
-  'lead-in': 'Leads into a part you want.',
 };
 export const reasonFor = (basis) => REASONS[basis] ?? 'Played as it was recorded.';
 
@@ -38,10 +37,6 @@ export function decide(first, second, parts, wish) {
   });
   return {
     status: 'ready',
-    parts: parts.map(({ id }, i) => {
-      const next = votes[i + 1];
-      const basis = votes[i] === 'rest' && next && next !== 'rest' ? 'lead-in' : votes[i];
-      return { id, basis, decision: basis === 'keep' || basis === 'rest' ? basis : 'unsure' };
-    }),
+    parts: parts.map(({ id }, i) => ({ id, basis: votes[i], decision: votes[i] === 'doubt' ? 'unsure' : votes[i] })),
   };
 }

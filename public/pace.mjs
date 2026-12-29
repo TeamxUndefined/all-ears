@@ -2,10 +2,11 @@
 import { clamp } from './maths.mjs';
 
 export const PACE = { usual: 1.4, slowest: 1.2, fastest: 2 };
-const EASE_UP = 2.0;
-const EASE_DOWN = 2.0;
+const EASE_UP = 0.8;
+const EASE_DOWN = 0.9; // the voice lands before the first word that matters
 const MERGE_GAP = 0.85; // consecutive "rest" passages separated by a normal breath stay fast
 const BREATH_TAIL = 0.35; // finish slowing inside the pause gap before the next kept passage
+const LAST_HEARD = 2; // skipping still lets the end of a passage be heard
 const SHORTEST_SKIP = 0.5;
 
 // Speed and its first and second change are zero at both ends, so nothing jerks.
@@ -63,11 +64,17 @@ export function rateAt(passages, time, faster = PACE.usual) {
   return 1;
 }
 
+/** 0 at full speed, 1 at natural speed: how far the threads lie open under the glass. */
+export function naturalness(passages, time, faster = PACE.usual) {
+  const target = clamp(faster, PACE.slowest, PACE.fastest);
+  return 1 - (rateAt(passages, time, target) - 1) / (target - 1);
+}
+
 /** Where to jump when the listener chose "Skip". The last two seconds are always heard. */
 export function skipAt(passages, time) {
   const p = passageAt(passages, time);
   if (p?.decision !== 'rest') return null;
-  const to = p.end - EASE_DOWN;
+  const to = p.end - LAST_HEARD;
   return to - time < SHORTEST_SKIP ? null : { id: p.id, from: time, to };
 }
 

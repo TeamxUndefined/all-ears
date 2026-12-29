@@ -30,7 +30,7 @@ const sarvam = (labels, change = (x) => x, chance = 0.9) => {
   };
   return { calls, fetchImpl };
 };
-const LABELS = ['rest', 'rest', 'keep', 'keep', 'rest', 'rest', 'rest', 'rest', 'rest', 'rest'];
+const LABELS = scenes[firstStory].parts.map((_, i) => (i === 2 || i === 3 ? 'keep' : 'rest'));
 
 test('a wish asks Prism once and 105B twice, in different words, and comes back as a plan', async () => {
   const { calls, fetchImpl } = sarvam(LABELS);
@@ -38,7 +38,7 @@ test('a wish asks Prism once and 105B twice, in different words, and comes back 
   const text = await answer.text();
   const plan = JSON.parse(text);
   assert.equal(plan.status, 'ready');
-  assert.deepEqual(plan.parts.map((p) => p.decision).slice(0, 5), ['rest', 'unsure', 'keep', 'keep', 'rest']);
+  assert.deepEqual(plan.parts.map((p) => p.decision).slice(0, 5), ['rest', 'rest', 'keep', 'keep', 'rest']);
   assert.equal(calls.length, 3);
   const [a, b] = calls.filter((c) => c.url.endsWith('/completions')).map((c) => JSON.parse(c.init.body));
   assert.notEqual(a.messages[0].content, b.messages[0].content);
