@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "license": "Apache-2.0",
   "description": "Recordings change pace around your wish. Texts and pages play chosen passages first.",
-  "homepage": "https://all-ears-liard.vercel.app",
+  "homepage": "https://undefined-all-ears.vercel.app",
   "repository": "github:TeamxUndefined/all-ears",
   "type": "module",
   "dependencies": {
