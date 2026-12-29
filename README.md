@@ -63,6 +63,17 @@ For text and pages, Mayura or Sarvam Translate runs whenever the input and speec
 
 The playback rules and speed curves are in [public/decide.mjs](public/decide.mjs) and [public/pace.mjs](public/pace.mjs). The server routes are in [server/api.mjs](server/api.mjs) and [server/own.mjs](server/own.mjs).
 
+## Made with Sarvam, and how to check it
+
+Sarvam Bulbul supplied the synthetic voices, Saaras checks their words, and two 105B readings plus Prism choose passages. The story texts, app, pause cutting and final playback rules are ours. [The evidence guide](proof/README.md) separates those roles, links every original saved call, and gives one command to reproduce a pack with your own key.
+
+```sh
+node scripts/check-with-sarvam.mjs --dry-run
+SARVAM_API_KEY=your-key node scripts/check-with-sarvam.mjs --max-rupees 8
+```
+
+The checked-in [live proof](proof/check-2026-12-29.jsonl) covers all 59 passages and 12 wishes with Sarvam request IDs. It reports recognition and plan differences rather than claiming an exact match.
+
 ## Limits
 
 - One input can contain at most 20,000 letters, 10 pages, a 4 MB PDF, or 20 minutes of audio.

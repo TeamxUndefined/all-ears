@@ -6,6 +6,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+/** JSON draft map, or the checked-in original voice JSONL, converted to coarse story texts. */
+export async function readSource(file) {
+  if (!file.endsWith('.jsonl')) return JSON.parse(await readFile(file, 'utf8'));
+  const source = {};
+  for (const row of (await readFile(file, 'utf8')).trim().split('\n')) {
+    const line = JSON.parse(row);
+    if (!line.story || !line.original_part_id || typeof line.text !== 'string') throw new Error('Voice proof needs story, original_part_id and text');
+    (source[line.story] ??= { parts: [] }).parts.push({ id: line.original_part_id, text: line.text });
+  }
+  return source;
+}
 import { VOICES } from '../public/voices.mjs';
 
 const RATE = 24000;
@@ -158,7 +170,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const value = (flag) => args.includes(flag) ? args[args.indexOf(flag) + 1] : undefined;
   const storiesRoot = path.resolve(value('--stories-root') || 'public/stories');
   const sourceFile = value('--source');
-  const source = sourceFile ? JSON.parse(await readFile(path.resolve(sourceFile), 'utf8')) : null;
+  const source = sourceFile ? await readSource(path.resolve(sourceFile)) : null;
   const proofPath = path.resolve(value('--proof') || `proof/check-${new Date().toISOString().slice(0, 10)}-record.jsonl`);
   await mkdir(path.dirname(proofPath), { recursive: true });
   const key = process.env.SARVAM_API_KEY?.trim();
