@@ -17,7 +17,14 @@ The prepared wishes use checked-in plans; they do not make live model calls.
 
 ## Run it locally
 
-You need Node.js 22 or newer. There are no runtime packages to install. **Making the sample audio costs money:** the recordings command makes paid Sarvam calls and creates all six WAV files. Do not put a real key in a file or commit it.
+You need Node.js 22 or newer. Install the pinned dependencies, including the server-only private budget-store client:
+
+```sh
+npm ci
+npm start
+```
+
+After `npm ci`, both `npm start` and `npm test` work in a fresh clone. **Making the sample audio costs money:** the recordings command makes paid Sarvam calls and creates all six WAV files. Do not put a real key in a file or commit it.
 
 ```sh
 SARVAM_API_KEY=your-key npm run recordings
@@ -79,7 +86,8 @@ The office call at the end of the film has its own evidence in [proof/meeting](p
 ## Limits
 
 - One input can contain at most 20,000 letters, 10 pages, a 4 MB PDF, or 20 minutes of audio.
-- The server's paid routes check usage and spending allowances before calling Sarvam.
+- The shared live link has **40,000 paise (₹400) for its lifetime**, not a fresh allowance every day or per visitor. Its private `budget.json` records only total spending; no visitor identity, hashes or salts are used.
+- The server's paid routes reserve before calling Sarvam, refuse if the Blob cannot be read or the total would be exceeded, and retry an ETag conflict by re-reading the budget. Unreadable storage means no paid call; the six prepared stories keep working. Locally, Node's own checks do not need Blob.
 - Selection is passage-level; a passage can contain several sentences or part of one long sentence.
 - Generated sample audio is not committed. Each recordings run makes new paid calls and rewrites the six current audio files and their timing data.
 - A live wish can return no plan or a clarification request; **Listen at natural speed** is then offered for a sample or recording. Feedback buttons can overrule passages.

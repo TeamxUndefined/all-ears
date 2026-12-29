@@ -1,7 +1,7 @@
 // The addresses the app may call. Works the same on Node and on Cloudflare Workers.
 import { isVague } from '../public/decide.mjs';
 import { LIMITS_INPUT } from '../public/passages.mjs';
-import { MONEY } from './allowance.mjs';
+import { MONEY, WISH_PAISE } from './allowance.mjs';
 import { handleOwn } from './own.mjs';
 import { judgeWish } from './judge.mjs';
 import { cleanWish, hearWish, voiceType, MAX_VOICE_BYTES } from './voice.mjs';
@@ -40,7 +40,7 @@ async function readLimited(request, max) {
  * refund(paise): gives back a charge for calls Sarvam turned away.
  * left(): {visitorPaise, dayPaise} still unspent today, or null when that cannot be told.
  */
-export async function handleApi(request, { key, take, spend = async () => false, refund, sleep, left = async () => null, money = MONEY, fetchImpl, recording = async () => null }) {
+export async function handleApi(request, { key, take, spend = async () => false, refund = async () => {}, sleep, left = async () => null, money = MONEY, fetchImpl, recording = async () => null }) {
   const url = new URL(request.url);
   if (url.pathname === '/health' || url.pathname === '/api/health') return json(200, { ok: true });
   if (url.pathname === '/api/status' && request.method === 'GET') return json(200, { live: Boolean(key) });
@@ -78,7 +78,9 @@ export async function handleApi(request, { key, take, spend = async () => false,
     if (isVague(wish)) return json(200, { status: 'needs-clarification' });
     if (!key) return json(503, { status: 'disabled' });
     if (!(await take('wish'))) return json(429, { status: 'budget' });
-    return json(200, await judgeWish({ scene, wish, key, fetchImpl }));
+    const outcome = await judgeWish({ scene, wish, key, fetchImpl });
+    if (outcome.status === 'busy') await refund(WISH_PAISE.wish);
+    return json(200, outcome);
   }
 
   const type = voiceType(request.headers.get('content-type'));
@@ -86,7 +88,9 @@ export async function handleApi(request, { key, take, spend = async () => false,
   if (!bytes) return json(400, { status: 'invalid-input' });
   if (!key) return json(503, { status: 'disabled' });
   if (!(await take('voice'))) return json(429, { status: 'budget' });
-  return json(200, await hearWish({ bytes, type, key, fetchImpl }));
+  const outcome = await hearWish({ bytes, type, key, fetchImpl });
+  if (outcome.status === 'busy') await refund(WISH_PAISE.voice);
+  return json(200, outcome);
 }
 
 export const SECURITY = {

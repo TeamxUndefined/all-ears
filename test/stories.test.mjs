@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 
 const ensureSlash = (path) => (path.endsWith('/') ? path : path + '/');
 async function freshRoot() {
-  const base = new URL(process.env.TMPDIR ?? 'file:///tmp/');
+  const base = process.env.TMPDIR?.startsWith('file:') ? new URL(process.env.TMPDIR) : pathToFileURL(ensureSlash(process.env.TMPDIR || '/tmp/'));
   const folder = await mkdtemp(new URL('all-ears-story-check-', base));
   return pathToFileURL(ensureSlash(folder));
 }

@@ -25,7 +25,7 @@ export function withMarks(plan, parts, marks) {
 export const naturalPlan = (parts) => parts.map(({ id }) => ({ id, decision: 'unsure', basis: 'none' }));
 
 const MESSAGES = {
-  budget: 'Today’s live wishes are used up. The two prepared plans are still available.',
+  budget: 'The free tries for this link are used up. The six stories still play, and you can run All Ears with your own key.',
   busy: 'Many people are asking right now. Try again in a minute, or listen at natural speed.',
   disabled: 'Live wishes are off here. The two prepared plans are still available.',
   timeout: 'Sarvam took too long. Try again, or listen at natural speed.',

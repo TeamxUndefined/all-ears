@@ -6,6 +6,7 @@ import { handleApi, SECURITY } from '../server/api.mjs';
 import { MONEY, moneyLimits, spendPaise } from '../server/allowance.mjs';
 import { countPages } from '../server/own.mjs';
 import { createServer } from '../server/node.mjs';
+import { fakeBudget, provider } from '../tools/blob-fixture.mjs';
 import { createVercelHandler } from '../server/vercel.mjs';
 import { wavBytes } from '../public/passages.mjs';
 import prompts from '../server/prompts.json' with { type: 'json' };
@@ -289,35 +290,23 @@ test('money is exact for one visitor and for the whole day, and environment can 
   assert.deepEqual(moneyLimits({ VISITOR_PAISE: 'lots', DAY_PAISE: '-1' }), MONEY);
 });
 
-test('vercel charges atomically in Redis, states what is left and fails closed', async () => {
-  const redis = [];
-  let reply = () => Response.json({ result: 1 });
-  let sarvamCalls = 0;
+test('a public wish reserves in Blob and a missing budget read refuses further work', async () => {
+  const store = fakeBudget();
+  const model = provider(store, 'k');
   const handler = createVercelHandler({
-    key: 'k',
-    redisUrl: 'https://redis.example',
-    redisToken: 't',
-    env: { VISITOR_PAISE: '100', DAY_PAISE: '900' },
-    fetchImpl: async (url, init) => {
-      if (url.startsWith('https://redis.example')) return (redis.push(JSON.parse(init.body)), reply());
-      sarvamCalls++;
-      return Response.json({ audios: ['QUJD'] });
-    },
+    key: 'k', budget: store, fetchImpl: model.fetchImpl, env: { TOTAL_PAISE: '900' },
   });
-  const speak = async () => (await handler(json('/api/speak', { text: 'a'.repeat(10), language: 'en-IN' }))).json();
+  const speak = async () => (await handler(json('/api/speak', { text:'a'.repeat(10), language:'en-IN' }))).json();
   assert.equal((await speak()).status, 'ready');
-  const [command, script, keys, mine, all, paise, visitor, day] = redis[0];
-  assert.deepEqual([command, keys, paise, visitor, day], ['EVAL', 2, 2, 100, 900]);
-  assert.ok(script.includes('INCRBY') && mine.startsWith('ae:') && all.endsWith(':all'));
-  for (reply of [() => Response.json({ result: 0 }), () => new Response('', { status: 500 }), () => Response.json({ error: 'x' }), () => { throw new Error('down'); }])
-    assert.equal((await speak()).status, 'budget');
-  assert.equal(sarvamCalls, 1);
+  assert.equal(store.spent, 2);
+  assert.deepEqual(store.writes, [2]);
+  assert.equal(model.calls.length, 1);
+  const balance = await (await handler(new Request(SITE + '/api/limits'))).json();
+  assert.deepEqual(balance.left, { remainingPaise: 898, totalPaise: 900 });
 
-  reply = () => Response.json({ result: ['40', null] });
-  const limits = await (await handler(new Request(SITE + '/api/limits'))).json();
-  assert.deepEqual(limits.left, { visitorPaise: 60, dayPaise: 900 });
-  assert.equal(limits.limits.visitorPaise, 100);
-  reply = () => new Response('', { status: 500 });
+  store.readFailure = true;
+  assert.equal((await speak()).status, 'budget');
+  assert.equal(model.calls.length, 1, 'an unreadable total cannot send another paid request');
   assert.equal((await (await handler(new Request(SITE + '/api/limits'))).json()).left, null);
 });
 

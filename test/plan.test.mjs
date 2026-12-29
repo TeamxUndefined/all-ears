@@ -68,9 +68,9 @@ test('wish failures explain the next action without promising audio or denying a
     status: 'needs-clarification',
     message: "I couldn't choose passages for that wish. Try a particular topic, or listen at natural speed.",
   });
-  for (const status of ['budget', 'disabled']) {
-    const answer = await ask(status);
-    assert.ok(answer.message.includes('prepared plans are still available'));
-    assert.ok(!answer.message.includes('wishes still work'));
-  }
+  assert.deepEqual(await ask('budget'), {
+    status: 'budget',
+    message: 'The free tries for this link are used up. The six stories still play, and you can run All Ears with your own key.',
+  });
+  assert.equal((await ask('disabled')).message, 'Live wishes are off here. The two prepared plans are still available.');
 });

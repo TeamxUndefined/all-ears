@@ -95,7 +95,11 @@ export const costOf = {
 };
 
 /** false only when we know today's share is too small. */
-export const fitsToday = (left, paise) => !left || (paise <= left.visitorPaise && paise <= left.dayPaise);
+export const fitsToday = (left, paise) => {
+  if (!left) return true;
+  if (typeof left.remainingPaise === 'number') return paise <= left.remainingPaise;
+  return paise <= left.visitorPaise && paise <= left.dayPaise;
+};
 
 export const rupees = (paise) => `₹${(Math.floor(paise / 10) / 10).toFixed(1)}`;
 
@@ -110,7 +114,7 @@ const MESSAGES = {
   unreadable: 'I could not read any words here. Try a sharper, straighter photo in good light.',
   'nothing-heard': 'I heard no words in this recording.',
   'needs-clarification': 'I couldn’t choose passages for that wish. Try a particular topic.',
-  budget: 'Today’s limit is reached. It opens again tomorrow. The prepared sample plans are still available.',
+  budget: 'The free tries for this link are used up. The six stories still play, and you can run All Ears with your own key.',
   disabled: 'Your own material is switched off here. The prepared sample plans are still available.',
   busy: 'Many people are asking right now. Try again in a minute.',
   timeout: 'Sarvam took too long. Try again.',

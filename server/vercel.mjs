@@ -1,128 +1,108 @@
-// Vercel adapter for All Ears. Keeps SARVAM_API_KEY strictly on the server
-// and enforces a hard global daily limit in Upstash Redis that fails closed.
+// Live adapter: the provider key stays in the function; one private Blob holds lifetime spending.
+// No visitor IDs, day-keyed limits, alternate stores, or in-memory fallback.
+import { get as download, put as upload, BlobPreconditionFailedError } from '@vercel/blob';
 import { handleApi, SECURITY } from './api.mjs';
-import { LIMITS, WISH_PAISE, moneyLimits, network } from './allowance.mjs';
+import { WISH_PAISE } from './allowance.mjs';
 
-const TTL_SECONDS = 26 * 3600; // slightly over one UTC day so keys expire automatically
+export const BUDGET_FILE = 'budget.json';
+export const TOTAL_PAISE = 40_000;
+const ATTEMPTS = 8;
 
-// A public link spends a small credit, so its daily money is lower than on your own computer:
-// 2 rupees per visitor and 6 in all, unless VISITOR_PAISE and DAY_PAISE say otherwise.
-export const VERCEL_MONEY = { visitor: 200, day: 600 };
-// Here wishes are paid from that money too (WISH_PAISE), so DAY_PAISE is the one daily total.
-
-// Atomic check-and-increment: neither counter changes when either limit is hit.
-export const TAKE_LUA = `
-local mine = tonumber(redis.call('GET', KEYS[1]) or '0')
-local all = tonumber(redis.call('GET', KEYS[2]) or '0')
-if mine >= tonumber(ARGV[1]) or all >= tonumber(ARGV[2]) then
-  return 0
-end
-mine = redis.call('INCR', KEYS[1])
-if mine == 1 then redis.call('EXPIRE', KEYS[1], tonumber(ARGV[3])) end
-all = redis.call('INCR', KEYS[2])
-if all == 1 then redis.call('EXPIRE', KEYS[2], tonumber(ARGV[3])) end
-return 1
-`;
-
-// The same, for money: both totals grow by ARGV[1] paise, or neither does.
-export const SPEND_LUA = `
-local amount = tonumber(ARGV[1])
-local mine = tonumber(redis.call('GET', KEYS[1]) or '0')
-local all = tonumber(redis.call('GET', KEYS[2]) or '0')
-if mine + amount > tonumber(ARGV[2]) or all + amount > tonumber(ARGV[3]) then
-  return 0
-end
-for _, name in ipairs(KEYS) do
-  if redis.call('INCRBY', name, amount) == amount then redis.call('EXPIRE', name, tonumber(ARGV[4])) end
-end
-return 1
-`;
-
-// Gives a charge back; a total that has gone, or would pass zero, is left at zero.
-export const REFUND_LUA = `
-for _, name in ipairs(KEYS) do
-  local now = tonumber(redis.call('GET', name) or '0')
-  if now > 0 then redis.call('DECRBY', name, math.min(now, tonumber(ARGV[1]))) end
-end
-return 1
-`;
-
-async function hashVisitor(address, day, secret) {
-  const bytes = new TextEncoder().encode(`${day}:${secret}:${address}`);
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return [...new Uint8Array(digest, 0, 12)].map((b) => b.toString(16).padStart(2, '0')).join('');
+/** Works with @vercel/blob's real get/put signatures, or an injected test double. */
+export function blobBudget(token) {
+  const common = { access: 'private', token };
+  return {
+    get: () => download(BUDGET_FILE, { ...common, useCache: false, abortSignal: AbortSignal.timeout(4000) }),
+    put: (body, etag) => upload(BUDGET_FILE, body, {
+      ...common,
+      contentType: 'application/json',
+      ...(etag ? { ifMatch: etag } : { allowOverwrite: false }),
+      abortSignal: AbortSignal.timeout(4000),
+    }),
+  };
 }
 
-function clientAddress(headers) {
-  const forwarded = headers.get('x-forwarded-for') || '';
-  const first = forwarded.split(',')[0].trim();
-  return network(headers.get('x-real-ip')?.trim() || first || 'unknown');
+function capFrom(env) {
+  const raw = String(env.TOTAL_PAISE ?? String(TOTAL_PAISE)).trim();
+  // An invalid cap is a closed wallet, not an unlimited fall-back.
+  return /^\d{1,9}$/.test(raw) ? Number(raw) : 0;
 }
 
-/**
- * Creates a Web-standard fetch handler `(request: Request) => Promise<Response>`.
- * Fails closed: if Redis is unconfigured, unreachable, or returns anything unexpected,
- * Sarvam is never called.
- */
-export function createVercelHandler({
-  key = '',
-  redisUrl = '',
-  redisToken = '',
-  salt = '',
-  fetchImpl = fetch,
-  now = () => new Date(),
-  env = {},
-} = {}) {
-  const money = moneyLimits(env, VERCEL_MONEY);
+export function createVercelHandler({ key = '', budget = null, blobToken = '', fetchImpl = fetch, env = {}, random = Math.random, sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms)) } = {}) {
   const cleanKey = String(key || '').trim();
-  const cleanUrl = String(redisUrl || '').trim().replace(/\/+$/, '');
-  const cleanToken = String(redisToken || '').trim();
-  const cleanSalt = String(salt || '').trim() || cleanKey;
-  const ready = Boolean(cleanKey && cleanUrl && cleanToken);
+  const cap = capFrom(env);
+  // A supplied fake belongs to tests. Production requires a take-put-style private budget adapter/token.
+  const store = budget || (blobToken ? blobBudget(String(blobToken).trim()) : null);
+  const configured = Boolean(cleanKey && store);
+
+  async function read() {
+    try {
+      const result = await store.get();
+      if (result === null) return { spentPaise: 0, etag: null }; // first creation, not an unreadable store
+      if (result?.statusCode !== 200 || !result.stream || typeof result.blob?.etag !== 'string' || !result.blob.etag) return undefined;
+      const body = await new Response(result.stream).json();
+      if (!Number.isInteger(body?.spentPaise) || body.spentPaise < 0) return undefined;
+      return { spentPaise: body.spentPaise, etag: result.blob.etag };
+    } catch {
+      return undefined;
+    }
+  }
+
+  // change() always re-reads. A conditional write is the only way through to a paid call.
+  async function change(change) {
+    if (!configured) return false;
+    for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+      const before = await read();
+      if (!before) return false;
+      const next = change(before.spentPaise);
+      if (next === null) return false; // not enough shared lifetime credit
+      try {
+        await store.put(JSON.stringify({ spentPaise: next }), before.etag);
+        return true;
+      } catch (error) {
+        if (error instanceof BlobPreconditionFailedError) {
+          // Read again; another function changed this file first. Never reuse the old total.
+          if (attempt < ATTEMPTS - 1) await sleep(5 + Math.floor(random() * 16));
+          continue;
+        }
+        if (!before.etag) {
+          // First-create races may use a backend-specific exists exception. Accept only a
+          // currently readable, later budget as proof, then use its ETag; all other errors close.
+          const latest = await read();
+          if (latest?.etag) continue;
+        }
+        return false;
+      }
+    }
+    return false;
+  }
+
+  const reserve = (paise) => change(spent => {
+    if (!Number.isInteger(paise) || paise <= 0 || spent + paise > cap) return null;
+    return spent + paise;
+  });
+  // Refund only calls known to be explicitly refused by Sarvam. Unknowable outcomes stay charged.
+  const settle = (paise) => change(spent => spent <= 0 ? 0 : Math.max(0, spent - paise));
+  const left = async () => {
+    const record = await read();
+    return record ? { remainingPaise: Math.max(0, cap - record.spentPaise), totalPaise: cap } : null;
+  };
 
   return async function handle(request) {
-    const day = now().toISOString().slice(0, 10);
-    const keys = async (kind) => {
-      const visitor = await hashVisitor(clientAddress(request.headers), day, cleanSalt);
-      return [`ae:${day}:${kind}:v:${visitor}`, `ae:${day}:${kind}:all`];
-    };
-    /** One Redis command; undefined on any failure. */
-    const redis = async (command) => {
-      if (!ready) return undefined;
-      try {
-        const response = await fetchImpl(`${cleanUrl}`, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${cleanToken}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(command),
-          signal: AbortSignal.timeout(3000),
-        });
-        if (!response.ok) return undefined;
-        return (await response.json())?.result;
-      } catch {
-        // Fail closed on network, timeout, or parse errors.
-        return undefined;
-      }
-    };
-    const spend = async (paise) =>
-      (await redis(['EVAL', SPEND_LUA, 2, ...(await keys('paise')), paise, money.visitor, money.day, TTL_SECONDS])) === 1;
-    const take = async (kind) =>
-      Boolean(LIMITS[kind]) &&
-      (await redis(['EVAL', TAKE_LUA, 2, ...(await keys(kind)), LIMITS[kind].visitor, LIMITS[kind].day, TTL_SECONDS])) === 1 &&
-      spend(WISH_PAISE[kind]);
-    const refund = async (paise) => redis(['EVAL', REFUND_LUA, 2, ...(await keys('paise')), paise]);
-    const left = async () => {
-      const used = await redis(['MGET', ...(await keys('paise'))]);
-      if (!Array.isArray(used)) return null;
-      return { visitorPaise: Math.max(0, money.visitor - Number(used[0] ?? 0)), dayPaise: Math.max(0, money.day - Number(used[1] ?? 0)) };
-    };
-
-    const answer = await handleApi(request, { key: ready ? cleanKey : '', take, spend, refund, left, money, fetchImpl, recording: (name) => recording(name, fetchImpl, url) });
-    const headers = new Headers(answer.headers);
+    let url;
+    try { url = new URL(request.url); } catch { return Response.json({ status: 'not-found' }, { status: 404 }); }
+    const response = await handleApi(request, {
+      key: configured ? cleanKey : '',
+      spend: reserve,
+      refund: settle,
+      take: async kind => Boolean(WISH_PAISE[kind]) && reserve(WISH_PAISE[kind]),
+      left,
+      fetchImpl,
+      recording: name => recording(name, fetchImpl, url),
+    });
+    const headers = new Headers(response.headers);
     for (const [name, value] of Object.entries(SECURITY)) headers.set(name, value);
-    return new Response(answer.body, { status: answer.status, headers });
+    return new Response(response.body, { status: response.status, headers });
   };
 }
 
@@ -132,21 +112,18 @@ async function recording(name, fetchImpl, requestUrl) {
       const response = await fetchImpl(new URL(`/stories/${name}/recording.${extension}`, requestUrl.origin), { method: 'HEAD' });
       if (response.ok) return extension;
     } catch {
-      // Try the other recording type.
+      // Try the other recording format. Missing prepared audio never calls Sarvam.
     }
   }
   return null;
 }
 
-// The files in api/ share this one. A web handler, so Vercel hands over the body unread.
+// Function files import this once. No visitor hash or date-based limit is used here.
 const env = process.env;
 export default {
   fetch: createVercelHandler({
     key: env.SARVAM_API_KEY,
-    // Upstash's own names, or the ones its Vercel Marketplace integration sets.
-    redisUrl: env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL,
-    redisToken: env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN,
-    salt: env.RATE_LIMIT_SALT,
+    blobToken: env.BLOB_READ_WRITE_TOKEN,
     env,
   }),
 };

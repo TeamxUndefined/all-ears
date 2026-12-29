@@ -20,6 +20,13 @@ const TYPES = {
 };
 const root = new URL('../public/', import.meta.url);
 
+/** Both local playback and the CLI report use each story's real folder. */
+export function recordingExtension(name) {
+  return Object.hasOwn(scenes, name)
+    ? ['m4a', 'wav'].find((extension) => existsSync(new URL(`stories/${name}/recording.${extension}`, root))) ?? null
+    : null;
+}
+
 /**
  * TOTAL_PAISE, for a shared preview: one cap on all paid calls, typed and spoken wishes included,
  * that no midnight resets. TOTAL_FILE keeps the sum over restarts; without it a restart starts at zero.
@@ -93,7 +100,7 @@ export function createServer({ key, fetchImpl, env = process.env } = {}) {
           left,
           money,
           fetchImpl,
-          recording: async (name) => ['m4a', 'wav'].find((extension) => existsSync(new URL(`stories/${name}/recording.${extension}`, root))) ?? null,
+          recording: async (name) => recordingExtension(name),
         });
         res.writeHead(answer.status, Object.fromEntries(answer.headers));
         return res.end(await answer.text());
@@ -117,7 +124,7 @@ export function createServer({ key, fetchImpl, env = process.env } = {}) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 8424;
-  const missing = Object.keys(scenes).filter((s) => !['m4a', 'wav'].some((type) => existsSync(new URL(`assets/${s}.${type}`, root))));
+  const missing = Object.keys(scenes).filter((name) => !recordingExtension(name));
   createServer({ key: process.env.SARVAM_API_KEY?.trim() }).listen(port, '127.0.0.1', () => {
     console.log(`All Ears: http://127.0.0.1:${port}`);
     console.log(

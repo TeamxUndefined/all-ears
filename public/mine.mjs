@@ -70,9 +70,11 @@ export function makeMine(app) {
         ? 'I cannot reach the server just now.'
         : !limits.live
           ? messageFor('disabled')
-          : left
-            ? `Left for you today: about ${rupees(Math.min(left.visitorPaise, left.dayPaise))} of Sarvam time.`
-            : '';
+          : typeof left?.remainingPaise === 'number'
+            ? `Free tries left on this link: about ${rupees(left.remainingPaise)}.`
+            : left
+              ? `Left for you today: about ${rupees(Math.min(left.visitorPaise, left.dayPaise))} of Sarvam time.`
+              : 'I cannot check the shared credit balance just now. The six stories still work.';
   }
 
   function stop() {

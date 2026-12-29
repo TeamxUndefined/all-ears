@@ -5,7 +5,8 @@ import { byteRange, handleApi, scenes } from '../server/api.mjs';
 import { firstStory, preparedWish } from '../tools/test-stories.mjs';
 import { LIMITS, network, takeOne } from '../server/allowance.mjs';
 import { createServer } from '../server/node.mjs';
-import vercelEntry, { createVercelHandler, SPEND_LUA, VERCEL_MONEY } from '../server/vercel.mjs';
+import vercelEntry, { createVercelHandler } from '../server/vercel.mjs';
+import { fakeBudget, provider } from '../tools/blob-fixture.mjs';
 
 const SITE = 'https://all-ears.example';
 const post = (path, body, headers = {}) =>
@@ -154,91 +155,42 @@ test('a vague wish costs nothing', async () => {
   assert.equal((await answer.json()).status, 'needs-clarification');
 });
 
-test('vercel adapter fails closed without Redis or when Redis errors', async () => {
-  const neverCalled = () => assert.fail('Sarvam must not be called');
-  const noRedis = createVercelHandler({ key: 'secret-sarvam', redisUrl: '', redisToken: '', fetchImpl: neverCalled });
-  const st = await (await noRedis(new Request(SITE + '/api/status'))).json();
-  assert.deepEqual(st, { live: false });
-  assert.equal((await noRedis(wish('Martha'))).status, 503);
-
-  const brokenRedis = createVercelHandler({
-    key: 'secret-sarvam',
-    redisUrl: 'https://redis.example',
-    redisToken: 'secret-redis',
-    fetchImpl: async (url) => {
-      if (url.startsWith('https://redis.example')) return new Response('boom', { status: 500 });
-      return assert.fail('Sarvam called after Redis error');
-    },
+test('vercel budget fails closed without Blob or when Blob is unavailable', async () => {
+  const neverCalled = () => assert.fail('Provider must never be reached');
+  const noBlob = createVercelHandler({ key: 'secret-sarvam', fetchImpl: neverCalled });
+  assert.deepEqual(await (await noBlob(new Request(SITE + '/api/status'))).json(), { live: false });
+  assert.equal((await noBlob(wish('Martha'))).status, 503);
+  const blocked = createVercelHandler({
+    key: 'secret-sarvam', fetchImpl: neverCalled,
+    budget: { get: async () => { throw new Error('storage down'); }, put: neverCalled },
   });
-  const blocked = await brokenRedis(wish('Martha'));
-  assert.equal(blocked.status, 429);
-  assert.deepEqual(await blocked.json(), { status: 'budget' });
-
-  const thrownRedis = createVercelHandler({
-    key: 'secret-sarvam',
-    redisUrl: 'https://redis.example',
-    redisToken: 'secret-redis',
-    fetchImpl: async (url) => {
-      if (url.startsWith('https://redis.example')) throw new Error('network down');
-      return assert.fail('Sarvam called after Redis timeout');
-    },
-  });
-  assert.equal((await thrownRedis(wish('Martha'))).status, 429);
+  assert.equal((await blocked(wish('Martha'))).status, 429);
 });
 
-test('vercel adapter enforces Redis limit, hashes IP, and never leaks keys', async () => {
-  const redisBodies = [];
-  let allow = 1;
-  const fakeSarvam = sarvam(LABELS).fetchImpl;
-  const fetchImpl = async (url, init) => {
-    if (url.startsWith('https://redis.example')) {
-      assert.equal(init.headers.Authorization, 'Bearer secret-redis');
-      redisBodies.push(init.body);
-      return Response.json({ result: allow });
-    }
-    return fakeSarvam(url, init);
-  };
+test('the public Blob ledger reserves correctly, accepts no identity data, and never leaks keys', async () => {
+  const budget = fakeBudget();
   const handler = createVercelHandler({
-    key: 'secret-sarvam',
-    redisUrl: 'https://redis.example',
-    redisToken: 'secret-redis',
-    salt: 'daily-salt',
-    fetchImpl,
+    key: 'secret-sarvam', budget, fetchImpl: provider(budget, 'secret-sarvam').fetchImpl,
   });
   assert.deepEqual(await (await handler(new Request(SITE + '/api/status'))).json(), { live: true });
+  const ok = await handler(post('/api/wish', JSON.stringify({ scene: firstStory, wish: preparedWish }), {
+    origin: SITE, 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.42, 10.0.0.1',
+  }));
+  const text = await ok.text();
+  assert.equal(JSON.parse(text).status, 'ready');
+  assert.equal(budget.spent, 10);
+  assert.ok(!text.includes('secret-sarvam'));
+  assert.ok(budget.writes.every(amount => Number.isInteger(amount) && amount >= 0));
 
-  const ok = await handler(post('/api/wish', JSON.stringify({ scene: firstStory, wish: `${preparedWish} — is there a warm drink?` }), { 'x-forwarded-for': '203.0.113.42, 10.0.0.1' }));
-  const okText = await ok.text();
-  assert.equal(ok.status, 200);
-  assert.equal(JSON.parse(okText).status, 'ready');
-  assert.ok(!okText.includes('secret-sarvam') && !okText.includes('secret-redis'));
-  assert.ok(ok.headers.get('X-Content-Type-Options') === 'nosniff');
-  assert.ok(!redisBodies[0].includes('203.0.113.42'), 'raw IP must never reach Redis');
-  assert.ok(redisBodies[0].includes('ae:'));
-
-  // When Redis reports limit hit (0), Sarvam is never called.
-  allow = 0;
-  const over = await handler(wish('Martha?'));
-  assert.equal(over.status, 429);
-  assert.deepEqual(await over.json(), { status: 'budget' });
-
-  // Cross-origin blocked before Redis.
-  const before = redisBodies.length;
-  const xorigin = await handler(post('/api/wish', JSON.stringify({ scene: firstStory, wish: `${preparedWish} — from another origin` }), { origin: 'https://evil.example' }));
-  assert.equal(xorigin.status, 403);
-  assert.equal(redisBodies.length, before);
+  const spent = fakeBudget(40000);
+  const blocked = createVercelHandler({ key: 'secret-sarvam', budget: spent, fetchImpl: () => assert.fail('provider called after budget was used') });
+  assert.equal((await blocked(wish('Martha?'))).status, 429);
+  assert.equal(spent.spent, 40000);
+  const rejectsOtherOrigin = await handler(post('/api/wish', JSON.stringify({ scene: firstStory, wish: preparedWish }), { origin: 'https://evil.example' }));
+  assert.equal(rejectsOtherOrigin.status, 403);
 });
 
-/** A counter that answers `odd` to every command, and a Sarvam that must stay silent. */
-const oddRedis = (odd) =>
-  createVercelHandler({
-    key: 'secret-sarvam',
-    redisUrl: 'https://redis.example',
-    redisToken: 'secret-redis',
-    fetchImpl: async (url) => (url.startsWith('https://redis.example') ? odd() : assert.fail('Sarvam must not be called: ' + url)),
-  });
-
-/** One good request for every address that costs money. */
+/** One valid paid request for every route the app can charge for. */
 const paid = () => {
   const wav = Buffer.alloc(44 + 3200);
   wav.write('RIFF', 0);
@@ -251,53 +203,44 @@ const paid = () => {
   return [
     wish('Martha?'),
     file('/api/voice', 'audio/webm', 'some sound'),
-    file('/api/pages', 'image/png', Buffer.from('89504e470d0a1a0a00', 'hex')),
+    file('/api/pages', 'image/png', Buffer.from('89504e470d0a1a0a00','hex')),
     file('/api/transcribe', 'audio/wav', wav),
-    post('/api/judge', JSON.stringify({ wish: 'Martha?', parts: [{ id: 'P001', text: 'Martha brought a rope.' }] })),
-    post('/api/translate', JSON.stringify({ text: 'hello', from: 'en-IN', to: 'hi-IN' })),
-    post('/api/speak', JSON.stringify({ text: 'hello', language: 'en-IN' })),
+    post('/api/judge', JSON.stringify({ wish:'Martha?', parts:[{ id:'P001', text:'Martha brought a rope.' }] })),
+    post('/api/translate', JSON.stringify({ text:'hello', from:'en-IN', to:'hi-IN' })),
+    post('/api/speak', JSON.stringify({ text:'hello', language:'en-IN' })),
   ];
 };
 
-test('vercel: a counter that is missing, down or answers oddly lets no paid call through on any address', async () => {
-  const answers = [
-    () => assert.fail('down'),
-    () => new Response('boom', { status: 500 }),
-    () => new Response('not json'),
-    () => Response.json({ error: 'WRONGPASS' }),
-    () => Response.json({ result: null }),
-    () => Response.json({ result: '1' }),
-    () => Response.json({ result: 'OK' }),
-  ];
-  for (const odd of answers) {
-    for (const request of paid()) {
-      const answer = await oddRedis(odd)(request);
-      assert.equal(answer.status, 429, request.url);
-      assert.deepEqual(await answer.json(), { status: 'budget' });
-    }
-  }
-  const bare = createVercelHandler({ key: 'secret-sarvam', fetchImpl: () => assert.fail('nothing to call') });
-  for (const request of paid()) assert.equal((await bare(request)).status, 503, request.url);
+const badBudget = (shape) => createVercelHandler({
+  key: 'secret-sarvam', fetchImpl: () => assert.fail('provider must stay uncalled'),
+  budget: {
+    get: async () => {
+      if (shape === 'throw') throw new Error('down');
+      if (shape === 'binary') throw new BlobPreconditionFailedError();
+      return { statusCode: 200, stream: new Response(shape).body, blob: { pathname: 'budget.json', etag: 'v3' } };
+    },
+    put: () => assert.fail('storage must not be charged for a failed read'),
+  },
 });
 
-test('vercel: wishes and spoken wishes are paid from the same daily money as everything else', async () => {
-  assert.ok(VERCEL_MONEY.visitor < VERCEL_MONEY.day);
-  const charged = [];
+test('malformed private-budget reads and lost storage deny every paid route without calling Sarvam', async () => {
+  for (const location of ['boom', '{"error":"WRONGPASS"}', 'null', '-7', '{"spentPaise":"0"}']) {
+    const blocked = badBudget(location);
+    for (const request of paid()) assert.equal((await blocked(request)).status, 429, location);
+  }
+  const thrower = badBudget('throw');
+  for (const request of paid()) assert.equal((await thrower(request)).status, 429);
+});
+
+test('wishes and spoken wishes reserve from the same lifetime total', async () => {
+  const store = fakeBudget();
   const handler = createVercelHandler({
-    key: 'secret-sarvam',
-    redisUrl: 'https://redis.example',
-    redisToken: 'secret-redis',
-    env: { DAY_PAISE: '0' },
-    fetchImpl: async (url, init) => {
-      if (!url.startsWith('https://redis.example')) return assert.fail('Sarvam must not be called');
-      const [, script, , , , ...args] = JSON.parse(init.body);
-      if (script !== SPEND_LUA) return Response.json({ result: 1 }); // the count of uses still has room
-      charged.push(args.slice(0, 3));
-      return Response.json({ result: 0 });
-    },
+    key: 'secret-sarvam', budget: store, fetchImpl: provider(store, 'secret-sarvam').fetchImpl,
+    env: { TOTAL_PAISE: '100' },
   });
-  for (const request of paid().slice(0, 2)) assert.equal((await handler(request)).status, 429);
-  assert.deepEqual(charged, [[10, VERCEL_MONEY.visitor, 0], [25, VERCEL_MONEY.visitor, 0]]);
+  for (const request of paid().slice(0, 2)) assert.equal((await handler(request)).status, 200);
+  assert.equal(store.spent, 35);
+  assert.equal((await (await handler(new Request(SITE + '/api/limits'))).json()).left.remainingPaise, 65);
 });
 
 test('vercel entry is a web handler, and every address the app calls has a function file', async () => {
