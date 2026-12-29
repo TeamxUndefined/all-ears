@@ -25,12 +25,12 @@ export function withMarks(plan, parts, marks) {
 export const naturalPlan = (parts) => parts.map(({ id }) => ({ id, decision: 'unsure', basis: 'none' }));
 
 const MESSAGES = {
-  budget: 'Today’s live wishes are used up. The two prepared wishes still work.',
+  budget: 'Today’s live wishes are used up. The two prepared plans are still available.',
   busy: 'Many people are asking right now. Try again in a minute, or listen at natural speed.',
-  disabled: 'Live wishes are off here. The two prepared wishes still work.',
+  disabled: 'Live wishes are off here. The two prepared plans are still available.',
   timeout: 'Sarvam took too long. Try again, or listen at natural speed.',
   'invalid-input': 'Please write one short sentence.',
-  'needs-clarification': 'I found nothing about that in this recording. Try other words, or listen at natural speed.',
+  'needs-clarification': "I couldn't choose passages for that wish. Try a particular topic, or listen at natural speed.",
 };
 
 /** Asks our server for a plan. Always answers with a status and, if it failed, a sentence to show. */

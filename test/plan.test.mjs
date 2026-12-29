@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { decide, isVague } from '../public/decide.mjs';
-import { withMarks } from '../public/plan.mjs';
+import { withMarks, askForPlan } from '../public/plan.mjs';
 
 const parts = ['a', 'b', 'c', 'd'].map((id, i) => ({ id, text: id, topics: i % 2 ? ['door'] : ['tea'] }));
 const say = (...labels) => Object.fromEntries(labels.map((l, i) => [parts[i].id, l]));
@@ -43,4 +43,17 @@ test('marks: this mattered protects, not for me speeds up, but never what both r
     withMarks(plan, parts, { b: 'mattered' }).map((p) => p.decision),
     ['unsure', 'keep', 'unsure', 'keep'],
   );
+});
+
+test('wish failures explain the next action without promising audio or denying a match', async () => {
+  const ask = (status) => askForPlan('monsoon', 'a wish', async () => Response.json({ status }));
+  assert.deepEqual(await ask('needs-clarification'), {
+    status: 'needs-clarification',
+    message: "I couldn't choose passages for that wish. Try a particular topic, or listen at natural speed.",
+  });
+  for (const status of ['budget', 'disabled']) {
+    const answer = await ask(status);
+    assert.ok(answer.message.includes('prepared plans are still available'));
+    assert.ok(!answer.message.includes('wishes still work'));
+  }
 });

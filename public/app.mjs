@@ -540,7 +540,7 @@ async function hear(blob) {
 /** The book for your own material wears a plain cloth cover. */
 function cover(title) {
   document.body.dataset.scene = 'own';
-  for (const [selector, text] of [['#tagChapter', 'Your own'], ['#booktitle', title], ['#titleEn', ''], ['#author', 'All Ears keeps no copy'], ['#tagChapterIn', 'Your own'], ['#titleIn', title], ['#authorIn', '']]) say(selector, text);
+  for (const [selector, text] of [['#tagChapter', 'Your own'], ['#booktitle', title], ['#titleEn', ''], ['#author', 'No file or text saved by All Ears'], ['#tagChapterIn', 'Your own'], ['#titleIn', title], ['#authorIn', '']]) say(selector, text);
   say('#duration', '');
   $('.about .meta').hidden = true;
   say('footer', 'Voices made by All Ears are synthetic, from Sarvam Bulbul. Your own recording keeps its own voice.');

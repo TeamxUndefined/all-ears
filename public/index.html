@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>All Ears</title>
-<meta name="description" content="Say what you want from a recording. Those parts stay at natural speed, the rest plays faster.">
+<meta name="description" content="Recordings change pace around your wish. Texts and pages play chosen passages first.">
 <link rel="icon" type="image/svg+xml" href="./brand.svg">
 <link rel="stylesheet" href="./style.css">
 </head>
@@ -91,7 +91,7 @@
 <article id="panel" aria-label="Listening">
 <section id="ask">
 <h2>What do you want from this?</h2>
-<p class="lede">The parts you want stay at natural speed. The rest plays faster.</p>
+<p class="lede">Recordings move the rest up to 1.4× by default. Text and pages play chosen passages first.</p>
 <fieldset><legend class="sr">Choose your listening wish</legend>
 <label class="wish"><input type="radio" name="wish" value="0" checked><i class="mark"></i><span><strong></strong><small></small></span></label>
 <label class="wish"><input type="radio" name="wish" value="1"><i class="mark"></i><span><strong></strong><small></small></span></label>
@@ -100,14 +100,14 @@
 <div id="own-wish" hidden>
 <div class="field"><label for="wish-text" class="sr">Your listening wish</label><input id="wish-text" type="text" autocomplete="off" maxlength="240" placeholder="I want to hear about…"><button type="button" id="say-wish" class="cloth round" aria-label="Say your wish" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button></div>
 <p id="wish-status" role="status" aria-live="polite"></p>
-<p class="fine">Your wish and the transcript go to Sarvam, and your voice if you speak it. This app keeps nothing; Sarvam has its own rules.</p>
+<p class="fine">Your wish and the transcript go to Sarvam, and your voice if you speak it. All Ears doesn’t save your file, voice or text. Sarvam processes what you send. Usage counters are retained.</p>
 </div>
 <div class="go"><button id="begin" type="button" class="cloth press" disabled><span></span></button><button id="plain-own" class="paper press" type="button" hidden>Listen at natural speed</button></div>
 <div class="bring-card"><h3>Or bring your own</h3><div class="ways"><button type="button" class="paper press" data-bring="paste">Paste text</button><button type="button" class="paper press" data-bring="file">PDF, photo or audio</button><button type="button" class="paper press" data-bring="record">Record</button></div></div>
 <div class="shelf"><h3>Also on the shelf</h3><div class="others"><button type="button" data-scene="monsoon"><i class="mini" aria-hidden="true"></i><span></span></button><button type="button" data-scene="kites"><i class="mini" aria-hidden="true"></i><span></span></button><button type="button" data-scene="sunday"><i class="mini" aria-hidden="true"></i><span></span></button><button type="button" data-scene="letter"><i class="mini" aria-hidden="true"></i><span></span></button><button type="button" data-scene="terrace"><i class="mini" aria-hidden="true"></i><span></span></button><button type="button" data-scene="train"><i class="mini" aria-hidden="true"></i><span></span></button></div></div>
 </section>
 <section id="bring" hidden aria-labelledby="bring-title">
-<div class="top"><button id="bring-back" type="button" class="paper round" aria-label="Back to the sample chapter"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9.500c-4.500 0-8.500-.8-15 2.500M10 6.500c-1 2.500-2.600 4.300-5 5.500 2.300.9 4 2.500 5.200 5"/></svg></button></div>
+<div class="top"><button id="bring-back" type="button" class="paper round" aria-label="Back to the sample story"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9.500c-4.500 0-8.500-.8-15 2.500M10 6.500c-1 2.500-2.600 4.300-5 5.500 2.300.9 4 2.500 5.200 5"/></svg></button></div>
 <h2 id="bring-title">Bring your own.</h2>
 <div id="bring-pick">
 <p class="lede">A chapter, pages or a lecture. Say what you want, hear that part.</p>
@@ -117,15 +117,16 @@
 <input id="file" type="file" hidden multiple accept=".txt,.md,.srt,.vtt,.pdf,.jpg,.jpeg,.png,audio/*,text/plain,application/pdf,image/jpeg,image/png" tabindex="-1" aria-hidden="true">
 <p class="fine">At most 20,000 letters, 10 pages (a PDF up to 4 MB) or 20 minutes of audio at a time. There is a daily limit.</p>
 <p class="fine" id="left"></p>
-<p class="fine">All Ears keeps nothing: no file and no text is saved by us. Sarvam does the reading; it keeps uploaded PDFs and photos for a while (its pages say 8 days in one place and 45 in another).</p>
+<p class="fine">All Ears doesn’t save your file, voice or text. Sarvam processes what you send. Usage counters are retained. Sarvam has an <a href="https://docs.sarvam.ai/doc-ai/api/document-intelligence/languages-formats-limits">8-day capabilities window</a> and <a href="https://docs.sarvam.ai/doc-ai/resources/data-retention">45-day default document/result retention</a>; check its current terms for a particular upload.</p>
 </div>
 <div id="bring-have" hidden>
 <div class="paper have"><div><strong id="have-name" dir="auto"></strong><span id="have-about"></span></div><button id="change-material" type="button" class="paper press">Change</button></div>
 <div class="field"><label for="own-text" class="sr">Your listening wish</label><input id="own-text" type="text" autocomplete="off" maxlength="240" placeholder="I want to hear about…"><button type="button" id="own-say" class="cloth round say" aria-label="Say your wish" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button></div>
 <h3 id="lang-label">Hear it in</h3>
 <div class="lv-pill" id="lang" role="radiogroup" aria-labelledby="lang-label"><button type="button" role="radio" aria-checked="true" data-code="" lang="en">As it is</button><button type="button" role="radio" aria-checked="false" data-code="hi-IN" lang="hi">हिन्दी</button><button type="button" role="radio" aria-checked="false" data-code="gu-IN" lang="gu">ગુજરાતી</button><button type="button" role="radio" aria-checked="false" data-code="en-IN" lang="en">English</button><button type="button" role="radio" aria-checked="false" data-code="bn-IN" lang="bn">বাংলা</button><button type="button" role="radio" aria-checked="false" data-code="mr-IN" lang="mr">मराठी</button><button type="button" role="radio" aria-checked="false" data-code="ta-IN" lang="ta">தமிழ்</button><button type="button" role="radio" aria-checked="false" data-code="te-IN" lang="te">తెలుగు</button><button type="button" role="radio" aria-checked="false" data-code="kn-IN" lang="kn">ಕನ್ನಡ</button><button type="button" role="radio" aria-checked="false" data-code="ml-IN" lang="ml">മലയാളം</button><button type="button" role="radio" aria-checked="false" data-code="pa-IN" lang="pa">ਪੰਜਾਬੀ</button><button type="button" role="radio" aria-checked="false" data-code="od-IN" lang="or">ଓଡ଼ିଆ</button></div>
+<p class="fine">Your recording keeps its voice; another language changes the displayed words. For text and pages, “As it is” uses Hindi for Urdu and Nepali and English when no other voice is available.</p>
 <div class="go"><button id="own-listen" type="button" class="cloth press">Listen</button><button id="own-read" type="button" class="paper press" hidden>Read it as text</button><button id="own-natural" type="button" class="paper press" hidden>Listen at natural speed</button></div>
-<p class="fine">Your wish and the words go to Sarvam. All Ears keeps nothing; Sarvam has its own rules.</p>
+<p class="fine">Your wish and the words go to Sarvam. All Ears doesn’t save your file, voice or text. Sarvam processes what you send. Usage counters are retained.</p>
 </div>
 <div id="bring-progress" hidden><p id="bring-step" aria-live="polite"></p><div id="bring-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div><button id="cancel" type="button" class="paper press">Cancel</button></div>
 <p id="bring-status" role="status" aria-live="polite"></p>

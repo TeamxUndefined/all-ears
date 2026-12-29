@@ -2,7 +2,7 @@
   "name": "all-ears",
   "version": "1.0.0",
   "license": "Apache-2.0",
-  "description": "Say what you want from a recording. Those parts stay at natural speed, the rest plays faster.",
+  "description": "Recordings change pace around your wish. Texts and pages play chosen passages first.",
   "type": "module",
   "private": true,
   "engines": { "node": ">=22" },
