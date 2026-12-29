@@ -1,5 +1,7 @@
 # All Ears
 
+[![Test](https://github.com/TeamxUndefined/all-ears/actions/workflows/test.yml/badge.svg)](https://github.com/TeamxUndefined/all-ears/actions/workflows/test.yml)
+
 **Say what matters. Recordings play those passages at natural speed and the rest up to 1.4× by default. With text or pages, hear chosen passages first and tap any others.**
 
 ![Paused All Ears player with Birbal’s khichdi in Hindi](docs/wide.png)
