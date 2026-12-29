@@ -55,12 +55,19 @@ export default {
         refund: (paise) => counter().refund(paise, address),
         left: () => counter().left(address, money),
         money,
+        recording: async (name) => {
+          for (const extension of ['m4a', 'wav']) {
+            const result = await env.ASSETS.fetch(new Request(new URL(`/assets/${name}.${extension}`, url), { method: 'HEAD' }));
+            if (result.ok) return extension;
+          }
+          return null;
+        },
       });
     } else {
       answer = await env.ASSETS.fetch(new Request(url, { method: request.method }));
-      if (url.pathname.endsWith('.m4a')) {
-        // Recordings made with npm run recordings are WAV files.
-        const type = answer.ok ? 'audio/mp4' : 'audio/wav';
+      if (/\.(?:m4a|wav)$/.test(url.pathname)) {
+        // The browser can request or seek either recording type directly.
+        const type = url.pathname.endsWith('.wav') ? 'audio/wav' : answer.ok ? 'audio/mp4' : 'audio/wav';
         if (!answer.ok) answer = await env.ASSETS.fetch(new URL(url.pathname.replace('.m4a', '.wav'), url));
         if (answer.ok) answer = await inRanges(request, answer, type);
       }

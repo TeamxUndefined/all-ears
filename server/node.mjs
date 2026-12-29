@@ -85,13 +85,21 @@ export function createServer({ key, fetchImpl, env = process.env } = {}) {
       if (url.pathname.startsWith('/api/')) {
         const post = req.method === 'POST';
         const request = new Request(url, { method: req.method, headers: req.headers, ...(post ? { body: req, duplex: 'half' } : {}) });
-        const answer = await handleApi(request, { key, take, spend, refund, left, money, fetchImpl });
+        const answer = await handleApi(request, {
+          key,
+          take,
+          spend,
+          refund,
+          left,
+          money,
+          fetchImpl,
+          recording: async (name) => ['m4a', 'wav'].find((extension) => existsSync(new URL(`assets/${name}.${extension}`, root))) ?? null,
+        });
         res.writeHead(answer.status, Object.fromEntries(answer.headers));
         return res.end(await answer.text());
       }
       let path = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
-      // Recordings you made yourself (npm run recordings) are WAV files and come first.
-      if (path.endsWith('.m4a') && existsSync(new URL(path.replace('.m4a', '.wav'), root))) path = path.replace('.m4a', '.wav');
+      // Paths already name a real M4A or WAV. Range responses work for both.
       if (!/^(?:[a-z0-9-]+\/)*[A-Za-z0-9_-]+(?:\.[a-z0-9]+)+$/.test(path) || !TYPES[extname(path)]) return res.writeHead(404).end();
       const body = await readFile(new URL(path, root));
       const head = { 'Content-Type': TYPES[extname(path)], 'Cache-Control': 'no-cache', 'Accept-Ranges': 'bytes' };

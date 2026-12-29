@@ -1,4 +1,5 @@
 import { makeStage } from './stage.mjs';
+import { recordingSource } from './recording.mjs';
 import { makeLeafTurn, makePresentationClock } from './leaf-turn.mjs';
 import { makeThreadBar } from './thread-bar.mjs';
 import { pill } from './pill.mjs';
@@ -233,6 +234,8 @@ function run() {
 
 async function play() {
   problem('');
+  if (media === audio && !own && !audio.getAttribute('src'))
+    return problem('There is no sound file for this recording here. Make it with your Sarvam key: npm run recordings');
   if (media.error) media.load();
   try {
     await media.play();
@@ -401,6 +404,8 @@ async function status() {
 }
 
 begin.onclick = async () => {
+  // The source was chosen while opening the story, so this tap can authorise playback directly.
+  audio.load();
   if (chosen() !== 'custom') {
     const [name, wish] = SCENES[scene].wishes[Number(chosen())];
     const mine = ticket;
@@ -415,8 +420,6 @@ begin.onclick = async () => {
     say(wishStatus, 'Type or say what you want to hear about.');
     return wishText.focus();
   }
-  // iPhones only play later what was touched during the tap itself.
-  audio.load();
   const mine = ticket;
   $('#own-wish').setAttribute('aria-busy', 'true');
   begin.disabled = wishText.disabled = true;
@@ -637,6 +640,8 @@ async function open(key) {
   leaveOwn();
   const mine = ++opening;
   audio.pause();
+  audio.removeAttribute('src');
+  audio.load();
   noun = SCENES[key].noun;
   $('.about .meta').hidden = false;
   scene = key;
@@ -672,13 +677,14 @@ async function open(key) {
   begin.disabled = true;
   problem('');
   show('ask');
+  const source = recordingSource(key);
   try {
-    const response = await fetch(`./assets/${key}.json`);
+    const [response, url] = await Promise.all([fetch(`./assets/${key}.json`), source]);
     if (!response.ok) throw new Error('missing');
     const loaded = await response.json();
     if (mine !== opening) return;
     recording = loaded;
-    audio.src = `./assets/${key}.m4a`;
+    if (url) audio.src = url;
     samePitch = keepPitch(audio);
     $('#seek').max = recording.seconds;
     say('#duration', clockText(recording.seconds));

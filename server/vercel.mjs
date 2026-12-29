@@ -119,14 +119,26 @@ export function createVercelHandler({
       return { visitorPaise: Math.max(0, money.visitor - Number(used[0] ?? 0)), dayPaise: Math.max(0, money.day - Number(used[1] ?? 0)) };
     };
 
-    const answer = await handleApi(request, { key: ready ? cleanKey : '', take, spend, refund, left, money, fetchImpl });
+    const answer = await handleApi(request, { key: ready ? cleanKey : '', take, spend, refund, left, money, fetchImpl, recording: (name) => recording(name, fetchImpl, url) });
     const headers = new Headers(answer.headers);
     for (const [name, value] of Object.entries(SECURITY)) headers.set(name, value);
     return new Response(answer.body, { status: answer.status, headers });
   };
 }
 
-// The files in api/ share this one. A web handler, so that Vercel hands over the body unread.
+async function recording(name, fetchImpl, requestUrl) {
+  for (const extension of ['m4a', 'wav']) {
+    try {
+      const response = await fetchImpl(new URL(`/assets/${name}.${extension}`, requestUrl.origin), { method: 'HEAD' });
+      if (response.ok) return extension;
+    } catch {
+      // Try the other recording type.
+    }
+  }
+  return null;
+}
+
+// The files in api/ share this one. A web handler, so Vercel hands over the body unread.
 const env = process.env;
 export default {
   fetch: createVercelHandler({

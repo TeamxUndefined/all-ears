@@ -46,9 +46,14 @@ async function readLimited(request, max) {
  * refund(paise): gives back a charge for calls Sarvam turned away.
  * left(): {visitorPaise, dayPaise} still unspent today, or null when that cannot be told.
  */
-export async function handleApi(request, { key, take, spend = async () => false, refund, sleep, left = async () => null, money = MONEY, fetchImpl }) {
+export async function handleApi(request, { key, take, spend = async () => false, refund, sleep, left = async () => null, money = MONEY, fetchImpl, recording = async () => null }) {
   const url = new URL(request.url);
   if (url.pathname === '/api/status' && request.method === 'GET') return json(200, { live: Boolean(key) });
+  if (url.pathname === '/api/recording' && request.method === 'GET') {
+    const name = url.searchParams.get('name');
+    const source = Object.hasOwn(scenes, name) ? await recording(name) : null;
+    return json(200, { source });
+  }
 
   if (url.pathname === '/api/limits' && request.method === 'GET') {
     const limits = { ...LIMITS_INPUT, visitorPaise: money.visitor, dayPaise: money.day };
