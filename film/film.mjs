@@ -43,7 +43,7 @@ await page.evaluate(({ tracks, L, bring }) => {
     tale: '<h1>One tale.|Three more languages.</h1><p>Marathi, Tamil, Bengali</p>',
     call: '<h1>Now bring your own.</h1><p>A Monday call. One minute long. Three things are for you.</p>',
     how: '<h2>Made with Sarvam</h2><ul><li>*Bulbul* speaks every story</li><li>*Saaras* writes down what was said</li><li>*Sarvam 105B* and *Prism* find your part</li><li>*Document AI* reads your pages</li></ul>',
-    end: `<div class="fb">${$('.brand svg').outerHTML}<span>All Ears</span></div><h1>Keep the voice.|Skip the wait.</h1><p>github.com/jayptl-me/all-ears</p>` };
+    end: `<div class="fb">${$('.brand svg').outerHTML}<span>All Ears</span></div><h1>Keep the voice.|Skip the wait.</h1><p>github.com/TeamxUndefined/all-ears</p>` };
   const cards = L.map(({ id, from, to }) => { const d = document.createElement('div'); d.className = 'fc'; d.innerHTML = TEXT[id]; H.append(d); let n = 0; const words = [];
     for (const el of d.querySelectorAll('h1,h2,p,li')) { const strong = el.innerHTML; el.innerHTML = strong.split('|').map(line => line.trim().split(/\s+/).map(w => { const b = /^\*|\*$/.test(w); return `<span class="w${b ? ' b' : ''}">${w.replaceAll('*', '')}</span>`; }).join(' ')).join('<br>'); const first = n; for (const w of el.querySelectorAll('.w')) { words.push([w, .22 + n * .075 + (el.matches('p') ? .25 : 0)]); n++; } if (el.matches('li')) n = first + 5; }
     const brand = d.querySelector('.fb'); if (brand) words.unshift([brand, .05]); return { d, from, to, words }; });
